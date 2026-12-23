@@ -222,7 +222,7 @@
 
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                    Update: 01 Sep 2026
+                    Update: 28 Desember 2026
                 </div>
             </div>
         </div>
@@ -238,15 +238,13 @@
                         <h2 class="text-xl font-bold mb-4">Komposisi ASN</h2>
 
                         <div class="flex items-baseline gap-2 mb-6">
-                            <span class="text-5xl font-extrabold text-gold counter" data-target="69">0</span>
-                            <span class="text-sm font-bold uppercase tracking-wider text-muted-custom">Pegawai</span>
+                            <span class="text-5xl font-extrabold text-gold counter" data-target="75">0</span>
+                            <span class="text-sm font-bold uppercase tracking-wider text-muted-custom">Orang</span>
                         </div>
 
                         <div class="relative h-60 mb-6">
                             <canvas id="genderChart"></canvas>
                             <div class="donut-center-info">
-                                <span class="text-3xl font-extrabold">69</span>
-                                <span class="text-[10px] uppercase tracking-widest text-muted-custom font-semibold">Total ASN</span>
                             </div>
                         </div>
                     </div>
@@ -258,8 +256,8 @@
                                 <span class="text-sm font-semibold">Laki-Laki</span>
                             </div>
                             <div class="text-right">
-                                <span class="font-extrabold text-sky-400">61%</span>
-                                <span class="text-xs text-muted-custom ml-1">(42)</span>
+                                <span class="font-extrabold text-sky-400">60%</span>
+                                <span class="text-xs text-muted-custom ml-1">(45)</span>
                             </div>
                         </div>
 
@@ -269,8 +267,8 @@
                                 <span class="text-sm font-semibold">Perempuan</span>
                             </div>
                             <div class="text-right">
-                                <span class="font-extrabold text-amber-400">39%</span>
-                                <span class="text-xs text-muted-custom ml-1">(27)</span>
+                                <span class="font-extrabold text-amber-400">40%</span>
+                                <span class="text-xs text-muted-custom ml-1">(30)</span>
                             </div>
                         </div>
                     </div>
@@ -288,14 +286,14 @@
                             <p class="text-xs text-muted-custom mt-1">Arahkan kursor ke batang grafik untuk melihat persentase</p>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-400 text-xs font-bold">
-                            Dominasi S-1 (68%)
+                            Dominasi S-1 (55%)
                         </span>
                     </div>
 
                     <div class="h-72">
                         <canvas id="pendidikanChart"></canvas>
                     </div>
-                    <p class="text-[11px] text-muted-custom mt-4 italic text-right">Sumber: Data Bezzetting Pegawai Agustus 2026</p>
+                    <p class="text-[11px] text-muted-custom mt-4 italic text-right">Sumber: Data Bezzetting Pegawai Desember 2026</p>
                 </div>
 
                 <!-- 4 Kartu Jabatan Interaktif -->
@@ -321,19 +319,19 @@
                     <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jftteknis.html'">
                         <div class="relative w-16 h-16 mx-auto mb-3">
                             <canvas id="ring3"></canvas>
-                            <div class="ring-center-label text-sky-400">46%</div>
+                            <div class="ring-center-label text-sky-400">56%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFT / Teknis</p>
-                        <p class="text-xl font-extrabold text-sky-400 mt-0.5"><span class="counter" data-target="32">0</span></p>
+                        <p class="text-xl font-extrabold text-sky-400 mt-0.5"><span class="counter" data-target="42">0</span></p>
                     </div>
 
                     <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jfupelaksana.html'">
                         <div class="relative w-16 h-16 mx-auto mb-3">
                             <canvas id="ring4"></canvas>
-                            <div class="ring-center-label text-teal-400">32%</div>
+                            <div class="ring-center-label text-teal-400">26%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFU / Pelaksana</p>
-                        <p class="text-xl font-extrabold text-teal-400 mt-0.5"><span class="counter" data-target="22">0</span></p>
+                        <p class="text-xl font-extrabold text-teal-400 mt-0.5"><span class="counter" data-target="20">0</span></p>
                     </div>
                 </div>
             </div>
@@ -349,22 +347,22 @@
                     <p class="text-xs text-muted-custom mt-1">Klik salah satu ruangan (TU, BKD, BKA) untuk melihat ringkasan detail</p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-xs font-bold">
-                    Total 69 Pegawai
+                    Total 75 ASN
                 </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div onclick="openRoomModal('TU', 20, '29%', 'ruangan-tu.html', 'Subbagian Tata Usaha menangani administrasi kepegawaian, keuangan, BMN, dan persuratan internal Bapas Kelas I Mataram.')" class="glass-card jabatan-card p-6 border-t-4 border-amber-400">
+                <div onclick="openRoomModal('TU', 19, '25%', 'ruangan-tu.html', 'Motor Penggerak di Balik Layar: Subbagian Tata Usaha mengawal urusan kepegawaian, keuangan, pengelolaan BMN, persuratan, kerumahtanggaan, hingga kehumasan. Guna mewujudkan tata kelola yang akuntabel, adaptif, dan berbasis data, saat ini unit ini diperkuat oleh 19 pegawai yang dikombinasikan 4 Pejabat struktural, 3 JFT di antaranya (1 Pranata Keuangan APBN, 1 Statistisi, dan 1 Pranata Komputer), serta 11 pelaksana yang sigap menopang operasional harian')" class="glass-card jabatan-card p-6 border-t-4 border-amber-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">29%</span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">25%</span>
                     </div>
                     <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
                     <h3 class="text-xl font-extrabold mt-0.5 mb-3">TU</h3>
                     <div class="flex items-baseline gap-2 mb-3">
-                        <span class="text-3xl font-extrabold text-gold counter" data-target="20">0</span>
+                        <span class="text-3xl font-extrabold text-gold counter" data-target="19">0</span>
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
@@ -372,17 +370,17 @@
                     </div>
                 </div>
 
-                <div onclick="openRoomModal('BKD', 28, '41%', 'ruangan-bkd.html', 'Seksi Bimbingan Klien Dewasa berfokus pada Litmas, pendampingan, pembimbingan, dan pengawasan klien dewasa.')" class="glass-card jabatan-card p-6 border-t-4 border-sky-400">
+                <div onclick="openRoomModal('BKD', 26, '35%', 'ruangan-bkd.html', 'Ujung Tombak Reintegrasi Sosial: Seksi Bimbingan Klien Dewasa (BKD) mengawal layanan penelitian kemasyarakatan, pembimbingan, pendampingan, hingga pengawasan klien pemasyarakatan dewasa di seluruh wilayah kerja. Guna memastikan setiap klien siap kembali berdaya di tengah masyarakat, saat ini unit ini diperkuat oleh 26 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 20 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta dukungan 2 pelaksana registrasi yang sigap.')" class="glass-card jabatan-card p-6 border-t-4 border-sky-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 text-[11px] font-bold">41%</span>
+                        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 text-[11px] font-bold">35%</span>
                     </div>
                     <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
                     <h3 class="text-xl font-extrabold mt-0.5 mb-3">BKD</h3>
                     <div class="flex items-baseline gap-2 mb-3">
-                        <span class="text-3xl font-extrabold text-sky-400 counter" data-target="28">0</span>
+                        <span class="text-3xl font-extrabold text-sky-400 counter" data-target="26">0</span>
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
@@ -390,17 +388,17 @@
                     </div>
                 </div>
 
-                <div onclick="openRoomModal('BKA', 21, '30%', 'ruangan-bka.html', 'Seksi Bimbingan Klien Anak menangani diversi, Litmas anak, serta pembimbingan dan pengawasan klien anak.')" class="glass-card jabatan-card p-6 border-t-4 border-teal-400">
+                <div onclick="openRoomModal('BKA', 25, '33%', 'ruangan-bka.html', 'Garda Terdepan Masa Depan Anak: Seksi Bimbingan Klien Anak (BKA) mengawal layanan penelitian kemasyarakatan, pendampingan, pembimbingan, hingga pengawasan bagi Anak yang Berhadapan dengan Hukum (ABH). Guna memastikan setiap proses berjalan humanis dan berpihak pada kepentingan terbaik anak, saat ini unit ini diperkuat oleh 25 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 19 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta 2 orang dukungan pelaksana registrasi yang sigap.')" class="glass-card jabatan-card p-6 border-t-4 border-teal-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 text-[11px] font-bold">30%</span>
+                        <span class="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 text-[11px] font-bold">33%</span>
                     </div>
                     <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
                     <h3 class="text-xl font-extrabold mt-0.5 mb-3">BKA</h3>
                     <div class="flex items-baseline gap-2 mb-3">
-                        <span class="text-3xl font-extrabold text-teal-400 counter" data-target="21">0</span>
+                        <span class="text-3xl font-extrabold text-teal-400 counter" data-target="25">0</span>
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
