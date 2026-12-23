@@ -1,154 +1,536 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="navy">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Komposisi ASN - Statistik Detail</title>
+    <title>Komposisi ASN — SIGAP Bapas Mataram</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* === VARIABEL 3 TEMA === */
+        :root, [data-theme="navy"] {
+            --bg-gradient: radial-gradient(circle at 12% 18%, rgba(245, 185, 66, 0.14) 0%, transparent 40%),
+                           radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+                           linear-gradient(180deg, #071326 0%, #050d1b 100%);
+            --card-bg: rgba(13, 33, 64, 0.56);
+            --card-hover-bg: rgba(13, 33, 64, 0.88);
+            --card-border: rgba(148, 163, 184, 0.18);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-1: #f5b942; /* Gold */
+            --accent-2: #38bdf8; /* Sky */
+            --accent-3: #2dd4bf; /* Teal */
+            --gold-grad: linear-gradient(90deg, #fde68a, #f5b942);
+            --particle-color: 245, 185, 66;
+            --chart-grid: rgba(255, 255, 255, 0.06);
+            --chart-tick: #94a3b8;
+        }
+
+        [data-theme="emerald"] {
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+                           radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+                           linear-gradient(180deg, #041514 0%, #070d14 100%);
+            --card-bg: rgba(6, 36, 34, 0.58);
+            --card-hover-bg: rgba(6, 48, 44, 0.88);
+            --card-border: rgba(52, 211, 153, 0.2);
+            --text-main: #ecfdf5;
+            --text-muted: #86efac;
+            --accent-1: #10b981;
+            --accent-2: #a78bfa;
+            --accent-3: #22d3ee;
+            --gold-grad: linear-gradient(90deg, #6ee7b7, #10b981);
+            --particle-color: 16, 185, 129;
+            --chart-grid: rgba(52, 211, 153, 0.08);
+            --chart-tick: #a7f3d0;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+                           radial-gradient(circle at 88% 82%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+                           linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-hover-bg: rgba(255, 255, 255, 0.98);
+            --card-border: rgba(15, 23, 42, 0.1);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-1: #d97706;
+            --accent-2: #0284c7;
+            --accent-3: #0d9488;
+            --gold-grad: linear-gradient(90deg, #b45309, #f59e0b);
+            --particle-color: 37, 99, 235;
+            --chart-grid: rgba(15, 23, 42, 0.08);
+            --chart-tick: #475569;
+        }
+
         body {
-            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
-            color: white;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
             min-height: 100vh;
-            font-family: 'Segoe UI', sans-serif;
             position: relative;
             overflow-x: hidden;
+            transition: background 0.4s ease, color 0.3s ease;
         }
-        
-        /* Lapisan Canvas Latar Belakang */
+
         #bg-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            z-index: -1; /* Berada di paling belakang */
+            z-index: 0;
             pointer-events: none;
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
             border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
         }
-        .text-accent { color: #ff4d4d; }
-        .bg-accent { background-color: #ff4d4d; }
-        
-        /* Efek Hover untuk kartu jabatan */
+
+        .glass-card:hover {
+            border-color: var(--accent-1);
+        }
+
+        .text-gold {
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-muted-custom {
+            color: var(--text-muted);
+        }
+
+        /* Kartu Interaktif */
         .jabatan-card {
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        .jabatan-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245, 185, 66, 0.18), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .jabatan-card:hover::before { opacity: 1; }
 
         .jabatan-card:hover {
-            transform: scale(1.1); /* Membesar */
-            background: rgba(255, 255, 255, 0.15); /* Lebih terang */
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.2); /* Menyala putih lembut */
+            transform: translateY(-6px) scale(1.02);
+            background: var(--card-hover-bg);
+            border-color: var(--accent-1);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
             z-index: 20;
-            border-color: rgba(255, 255, 255, 0.5);
         }
 
-        .jabatan-card.border-accent:hover {
-            box-shadow: 0 0 30px rgba(32, 16, 16, 0.4); /* Menyala merah */
-            border-color: #ff4d4d;
+        .jabatan-card:active { transform: scale(0.97); }
+
+        .ring-center-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            pointer-events: none;
         }
 
-        .jabatan-card:active {
-            transform: scale(0.95);
+        .donut-center-info {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
         }
-    </style> 
+
+        /* Tombol Switcher Tema & Toggle Chart */
+        .theme-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            color: var(--text-muted);
+        }
+        .theme-btn.active {
+            background: var(--accent-1);
+            color: #071326;
+        }
+        [data-theme="light"] .theme-btn.active { color: #ffffff; }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-backdrop.show {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
 </head>
 <body class="p-4 md:p-8">
 
-    <!-- Canvas untuk animasi background -->
+    <!-- Canvas animasi partikel halus -->
     <canvas id="bg-canvas"></canvas>
 
     <div class="max-w-6xl mx-auto space-y-6 relative z-10">
-        <a href="index.html" class="inline-block text-gray-400 hover:text-white transition">
-            &larr; Kembali ke Dashboard
-        </a>
 
+        <!-- Header Navigasi + Theme Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-semibold hover:scale-105 transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Kembali ke Dashboard
+            </a>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1 p-1 rounded-full glass-card">
+                    <button class="theme-btn active" onclick="setTheme('navy')" id="btn-navy">Navy Gold</button>
+                    <button class="theme-btn" onclick="setTheme('emerald')" id="btn-emerald">Emerald</button>
+                    <button class="theme-btn" onclick="setTheme('light')" id="btn-light">Light</button>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                    Update: 01 Sep 2026
+                </div>
+            </div>
+        </div>
+
+        <!-- Baris Utama: Profil Jumlah & Komposisi Pendidikan -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
+
+            <!-- Kolom Kiri: Ringkasan Total & Gender -->
             <div class="lg:col-span-4 space-y-6">
-                <div class="glass-card p-8">
-                    <h2 class="text-xl font-semibold opacity-80 uppercase tracking-wider">ASN BAPAS MATARAM</h2>
-                    <p class="text-sm text-gray-400 mb-4">Update data 01 September 2026</p>
-                    <h1 class="text-5xl font-bold mb-8">69 PEGAWAI</h1>
-                    
-                    <div class="relative h-64 mb-6"> 
-                        <canvas id="pusatDaerahChart"></canvas>
-                    </div>
-                    
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
-                            <span>LAKI-LAKI</span>
-                            <span class="font-bold text-blue-400">61%</span>
+                <div class="glass-card p-7 flex flex-col justify-between h-full">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest mb-1" style="color: var(--accent-1);">Bapas Kelas I Mataram</p>
+                        <h2 class="text-xl font-bold mb-4">Komposisi ASN</h2>
+
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="text-5xl font-extrabold text-gold counter" data-target="69">0</span>
+                            <span class="text-sm font-bold uppercase tracking-wider text-muted-custom">Pegawai</span>
                         </div>
-                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
-                            <span>PEREMPUAN</span>
-                            <span class="font-bold text-pink-400">39%</span>
+
+                        <div class="relative h-60 mb-6">
+                            <canvas id="genderChart"></canvas>
+                            <div class="donut-center-info">
+                                <span class="text-3xl font-extrabold">69</span>
+                                <span class="text-[10px] uppercase tracking-widest text-muted-custom font-semibold">Total ASN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-4 border-t border-slate-500/20">
+                        <div class="flex justify-between items-center bg-sky-500/10 border border-sky-400/25 rounded-xl px-4 py-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                                <span class="text-sm font-semibold">Laki-Laki</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-extrabold text-sky-400">61%</span>
+                                <span class="text-xs text-muted-custom ml-1">(42)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center bg-amber-500/10 border border-amber-400/25 rounded-xl px-4 py-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="text-sm font-semibold">Perempuan</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-extrabold text-amber-400">39%</span>
+                                <span class="text-xs text-muted-custom ml-1">(27)</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="lg:col-span-8 space-y-6">
-                
-                <div class="glass-card p-8">
-                    <h2 class="text-3xl font-bold mb-6 italic">KOMPOSISI PENDIDIKAN <span class="text-accent">ASN</span></h2>
-                    <div class="h-80">
+            <!-- Kolom Kanan: Grafik Pendidikan & Kartu Jabatan -->
+            <div class="lg:col-span-8 space-y-6 flex flex-col justify-between">
+                <div class="glass-card p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+                                KOMPOSISI PENDIDIKAN <span class="text-gold">ASN</span>
+                            </h2>
+                            <p class="text-xs text-muted-custom mt-1">Arahkan kursor ke batang grafik untuk melihat persentase</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-400 text-xs font-bold">
+                            Dominasi S-1 (68%)
+                        </span>
+                    </div>
+
+                    <div class="h-72">
                         <canvas id="pendidikanChart"></canvas>
                     </div>
-                    <p class="text-[10px] text-gray-500 mt-4 italic text-right">Sumber: Data Bezzetting Pegawai Agustus 2026</p>
+                    <p class="text-[11px] text-muted-custom mt-4 italic text-right">Sumber: Data Bezzetting Pegawai Agustus 2026</p>
                 </div>
 
+                <!-- 4 Kartu Jabatan Interaktif -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="glass-card jabatan-card p-4 text-center" onclick="window.location.href='kepala.html'"> 
-                        <div class="w-16 h-16 mx-auto mb-2"><canvas id="ring1"></canvas></div>
-                        <p class="text-[10px] uppercase text-gray-400">Kepala</p>
-                        <p class="font-bold">1 </p>
-                    </div> 
-
-                    <div class="glass-card jabatan-card p-4 text-center border-b-4 border-accent" onclick="window.location.href='struktural.html'"> 
-                        <div class="w-16 h-16 mx-auto mb-2"><canvas id="ring2"></canvas></div>
-                        <p class="text-[10px] uppercase text-gray-400">Struktural </p>
-                        <p class="font-bold text-accent">12 </p>
-                    </div> 
-
-                    <div class="glass-card jabatan-card p-4 text-center" onclick="window.location.href='jftteknis.html'">
-                        <div class="w-16 h-16 mx-auto mb-2"><canvas id="ring3"></canvas></div>
-                        <p class="text-[10px] uppercase text-gray-400">JFT / Teknis </p>
-                        <p class="font-bold">32 </p>
+                    <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='kepala.html'">
+                        <div class="relative w-16 h-16 mx-auto mb-3">
+                            <canvas id="ring1"></canvas>
+                            <div class="ring-center-label">1%</div>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">Kepala</p>
+                        <p class="text-xl font-extrabold mt-0.5"><span class="counter" data-target="1">0</span></p>
                     </div>
 
-                    <div class="glass-card jabatan-card p-4 text-center" onclick="window.location.href='jfupelaksana.html'">
-                        <div class="w-16 h-16 mx-auto mb-2"><canvas id="ring4"></canvas></div>
-                        <p class="text-[10px] uppercase text-gray-400">JFU / Pelaksana</p>
-                        <p class="font-bold">22</p>
+                    <div class="glass-card jabatan-card p-5 text-center border-b-4 border-amber-400" onclick="window.location.href='struktural.html'">
+                        <div class="relative w-16 h-16 mx-auto mb-3">
+                            <canvas id="ring2"></canvas>
+                            <div class="ring-center-label text-amber-400">17%</div>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">Struktural</p>
+                        <p class="text-xl font-extrabold text-amber-400 mt-0.5"><span class="counter" data-target="12">0</span></p>
+                    </div>
+
+                    <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jftteknis.html'">
+                        <div class="relative w-16 h-16 mx-auto mb-3">
+                            <canvas id="ring3"></canvas>
+                            <div class="ring-center-label text-sky-400">46%</div>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFT / Teknis</p>
+                        <p class="text-xl font-extrabold text-sky-400 mt-0.5"><span class="counter" data-target="32">0</span></p>
+                    </div>
+
+                    <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jfupelaksana.html'">
+                        <div class="relative w-16 h-16 mx-auto mb-3">
+                            <canvas id="ring4"></canvas>
+                            <div class="ring-center-label text-teal-400">32%</div>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFU / Pelaksana</p>
+                        <p class="text-xl font-extrabold text-teal-400 mt-0.5"><span class="counter" data-target="22">0</span></p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="glass-card p-8 w-full">
-            <h2 class="text-2xl font-bold mb-4 uppercase tracking-wide">TREN JUMLAH PEGAWAI <span class="text-accent">(5 TAHUN TERAKHIR)</span></h2>
+        <!-- Baris Ruangan: TU, BKD, BKA -->
+        <div class="glass-card p-7 w-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">
+                        KOMPOSISI PEGAWAI <span class="text-gold">BERDASARKAN RUANGAN</span>
+                    </h2>
+                    <p class="text-xs text-muted-custom mt-1">Klik salah satu ruangan (TU, BKD, BKA) untuk melihat ringkasan detail</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-xs font-bold">
+                    Total 69 Pegawai
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div onclick="openRoomModal('TU', 20, '29%', 'ruangan-tu.html', 'Subbagian Tata Usaha menangani administrasi kepegawaian, keuangan, BMN, dan persuratan internal Bapas Kelas I Mataram.')" class="glass-card jabatan-card p-6 border-t-4 border-amber-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">29%</span>
+                    </div>
+                    <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
+                    <h3 class="text-xl font-extrabold mt-0.5 mb-3">TU</h3>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span class="text-3xl font-extrabold text-gold counter" data-target="20">0</span>
+                        <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full room-bar" data-width="29%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                    </div>
+                </div>
+
+                <div onclick="openRoomModal('BKD', 28, '41%', 'ruangan-bkd.html', 'Seksi Bimbingan Klien Dewasa berfokus pada Litmas, pendampingan, pembimbingan, dan pengawasan klien dewasa.')" class="glass-card jabatan-card p-6 border-t-4 border-sky-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 text-[11px] font-bold">41%</span>
+                    </div>
+                    <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
+                    <h3 class="text-xl font-extrabold mt-0.5 mb-3">BKD</h3>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span class="text-3xl font-extrabold text-sky-400 counter" data-target="28">0</span>
+                        <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-full room-bar" data-width="41%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                    </div>
+                </div>
+
+                <div onclick="openRoomModal('BKA', 21, '30%', 'ruangan-bka.html', 'Seksi Bimbingan Klien Anak menangani diversi, Litmas anak, serta pembimbingan dan pengawasan klien anak.')" class="glass-card jabatan-card p-6 border-t-4 border-teal-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 text-[11px] font-bold">30%</span>
+                    </div>
+                    <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">Ruangan</p>
+                    <h3 class="text-xl font-extrabold mt-0.5 mb-3">BKA</h3>
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span class="text-3xl font-extrabold text-teal-400 counter" data-target="21">0</span>
+                        <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-teal-500 to-teal-300 rounded-full room-bar" data-width="30%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Baris BARU: Grafik Sebaran JFT (7 Jabatan Fungsional Tertentu) -->
+        <div class="glass-card p-7 w-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">
+                        SEBARAN JABATAN FUNGSIONAL TERTENTU <span class="text-gold">(JFT)</span>
+                    </h2>
+                    <p class="text-xs text-muted-custom mt-1">Rincian 7 jenis JFT: PK/APK, Prakom, Statistisi, Analis SDM, Arsiparis, Humas, dan Pranata Keuangan APBN</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 p-1 rounded-full glass-card">
+                        <button class="theme-btn active" id="jftBarBtn" onclick="switchJftChart('bar')">Batang</button>
+                        <button class="theme-btn" id="jftDoughnutBtn" onclick="switchJftChart('doughnut')">Donat</button>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs font-bold">
+                        Total 32 JFT
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Area Grafik JFT -->
+                <div class="lg:col-span-8 h-80">
+                    <canvas id="jftChart"></canvas>
+                </div>
+
+                <!-- Ringkasan Daftar JFT di Samping -->
+                <div class="lg:col-span-4 space-y-2.5" id="jftLegendList">
+                    <!-- Otomatis diisi oleh JavaScript agar selalu sinkron dengan grafik -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Baris Bawah: Grafik Tren 5 Tahun (Dengan Toggle Tipe Grafik) -->
+        <div class="glass-card p-7 w-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">
+                        TREN JUMLAH PEGAWAI <span class="text-gold">(5 TAHUN TERAKHIR)</span>
+                    </h2>
+                    <p class="text-xs text-muted-custom mt-1">Pertumbuhan jumlah ASN Bapas Kelas I Mataram periode 2022–2026</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 p-1 rounded-full glass-card">
+                        <button class="theme-btn active" id="trendLineBtn" onclick="switchTrendChart('line')">Garis</button>
+                        <button class="theme-btn" id="trendBarBtn" onclick="switchTrendChart('bar')">Batang</button>
+                    </div>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-bold">
+                        ▲ +27,8%
+                    </span>
+                </div>
+            </div>
             <div class="h-72">
                 <canvas id="trenPegawaiChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Pop-up Detail Ruangan -->
+    <div id="roomModal" class="modal-backdrop" onclick="if(event.target === this) closeRoomModal()">
+        <div class="glass-card p-7 max-w-md w-full space-y-4 relative">
+            <button onclick="closeRoomModal()" class="absolute top-4 right-4 text-muted-custom hover:text-amber-400 text-xl font-bold">&times;</button>
+            <p class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-1);">Detail Ruangan</p>
+            <h3 id="modalTitle" class="text-2xl font-extrabold">Ruangan</h3>
+            <div class="flex items-baseline gap-2">
+                <span id="modalCount" class="text-4xl font-extrabold text-gold">0</span>
+                <span class="text-sm text-muted-custom font-semibold">Pegawai (<span id="modalPct">0%</span> dari total ASN)</span>
+            </div>
+            <p id="modalDesc" class="text-sm text-muted-custom leading-relaxed"></p>
+            <div class="flex gap-3 pt-3">
+                <a id="modalLink" href="#" class="flex-1 text-center py-2.5 rounded-xl font-bold text-sm text-slate-950" style="background: var(--accent-1);">
+                    Buka Halaman Lengkap
+                </a>
+                <button onclick="closeRoomModal()" class="px-5 py-2.5 rounded-xl glass-card text-sm font-semibold">
+                    Tutup
+                </button>
             </div>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // ANIMASI BACKGROUND (PARTIKEL SALJU PUTIH TERANG)
+        // 1. THEME SWITCHER
+        // ==========================================
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('sigap-asn-theme', theme);
+            document.querySelectorAll('[id^="btn-"]').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-${theme}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            updateChartTheme();
+        }
+
+        const savedTheme = localStorage.getItem('sigap-asn-theme') || 'navy';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.querySelectorAll('[id^="btn-"]').forEach(b => b.classList.remove('active'));
+        document.getElementById(`btn-${savedTheme}`)?.classList.add('active');
+
+        // ==========================================
+        // 2. MODAL DETAIL RUANGAN
+        // ==========================================
+        function openRoomModal(name, count, pct, url, desc) {
+            document.getElementById('modalTitle').textContent = `Ruangan ${name}`;
+            document.getElementById('modalCount').textContent = count;
+            document.getElementById('modalPct').textContent = pct;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalLink').setAttribute('href', url);
+            document.getElementById('roomModal').classList.add('show');
+        }
+        function closeRoomModal() {
+            document.getElementById('roomModal').classList.remove('show');
+        }
+
+        // ==========================================
+        // 3. PARTIKEL LATAR BELAKANG
         // ==========================================
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
 
@@ -157,142 +539,316 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const particles = [];
-        // Membuat 60 partikel salju agar terlihat lebih hidup namun tetap elegan
-        const maxParticles = 60; 
-
-        for (let i = 0; i < maxParticles; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 3 + 1,        // Ukuran bervariasi (1px - 4px)
-                density: Math.random() * maxParticles, // Digunakan untuk efek ayunan horizontal
-                vy: Math.random() * 0.7 + 0.2,        // Kecepatan jatuh ke bawah
-                alpha: Math.random() * 0.6 + 0.4      // Opacity putih terang (0.4 - 1.0)
-            });
-        }
+        const particles = Array.from({ length: 42 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2.2 + 0.8,
+            density: Math.random() * 42,
+            vy: Math.random() * 0.4 + 0.12,
+            alpha: Math.random() * 0.35 + 0.15
+        }));
 
         function animateBg() {
             ctx.clearRect(0, 0, width, height);
-            
+            const pColor = getComputedStyle(document.documentElement).getPropertyValue('--particle-color').trim() || '245, 185, 66';
             particles.forEach(p => {
-                // Menggerakkan partikel ke bawah
                 p.y += p.vy;
-                
-                // Menambahkan efek ayunan ke kanan/kiri (wobble) agar seperti salju asli
-                p.density += 0.01;
-                p.x += Math.sin(p.density) * 0.2;
-
-                // Jika salju keluar dari bawah layar, reset kembali ke atas
-                if (p.y > height) {
-                    p.x = Math.random() * width;
-                    p.y = -10;
-                    p.vy = Math.random() * 0.7 + 0.2;
-                }
-                
-                // Jika salju keluar dari batas kanan/kiri, reset posisinya
+                p.density += 0.008;
+                p.x += Math.sin(p.density) * 0.18;
+                if (p.y > height) { p.y = -8; p.x = Math.random() * width; }
                 if (p.x > width) p.x = 0;
                 else if (p.x < 0) p.x = width;
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                
-                // Menggunakan warna putih terang murni dengan opasitas masing-masing partikel
-                ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                ctx.fillStyle = `rgba(${pColor}, ${p.alpha})`;
                 ctx.fill();
             });
-
             requestAnimationFrame(animateBg);
         }
         animateBg();
 
+        // ==========================================
+        // 4. COUNTER & PROGRESS BAR
+        // ==========================================
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 1000;
+            const start = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(eased * target);
+                if (progress < 1) requestAnimationFrame(tick);
+                else counter.textContent = target;
+            }
+            requestAnimationFrame(tick);
+        });
+
+        setTimeout(() => {
+            document.querySelectorAll('.room-bar').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }, 300);
+
+        document.querySelectorAll('.jabatan-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
 
         // ==========================================
-        // CONFIG CHART.JS (BAWAAN)
+        // 5. CHART.JS
         // ==========================================
-        Chart.defaults.color = '#888';
+        function getCssVar(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
 
-        // 1. Chart Pusat vs Daerah (Pie)
-        new Chart(document.getElementById('pusatDaerahChart'), {
-            type: 'pie',
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+        // A. Gender Chart
+        new Chart(document.getElementById('genderChart'), {
+            type: 'doughnut',
             data: {
                 labels: ['Laki-Laki', 'Perempuan'],
                 datasets: [{
-                    data: [42,27],
-                    backgroundColor: ['#ff4d4d', '#ffffff'],
-                    borderWidth: 0
+                    data: [42, 27],
+                    backgroundColor: ['#38bdf8', '#f5b942'],
+                    hoverOffset: 8,
+                    borderWidth: 2,
+                    borderColor: '#071326'
                 }]
             },
-            options: { plugins: { legend: { position: 'bottom' } } }
+            options: {
+                cutout: '72%',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.label}: ${ctx.raw} Pegawai (${Math.round(ctx.raw / 69 * 100)}%)`
+                        }
+                    }
+                }
+            }
         });
 
-        // 2. Chart Pendidikan (Bar)
-        new Chart(document.getElementById('pendidikanChart'), {
+        // B. Pendidikan Chart
+        const eduCtx = document.getElementById('pendidikanChart').getContext('2d');
+        const eduGrad = eduCtx.createLinearGradient(0, 0, 0, 280);
+        eduGrad.addColorStop(0, '#f5b942');
+        eduGrad.addColorStop(1, 'rgba(56, 189, 248, 0.35)');
+
+        const pendidikanChart = new Chart(eduCtx, {
             type: 'bar',
             data: {
-                labels: ['SMA','D-III', 'D-IV', 'S-1', 'S-2', 'S-3'],
+                labels: ['SMA', 'D-III', 'D-IV', 'S-1', 'S-2', 'S-3'],
                 datasets: [{
                     label: 'Jumlah ASN',
-                    data: [15,2,1,47,4,0],
-                    backgroundColor: '#ff4d4d',
-                    borderRadius: 4
+                    data: [15, 2, 1, 47, 4, 0],
+                    backgroundColor: eduGrad,
+                    borderColor: '#f5b942',
+                    borderWidth: 1,
+                    borderRadius: 10,
+                    maxBarThickness: 54
                 }]
             },
             options: {
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } } }
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.raw} Pegawai (${(ctx.raw / 69 * 100).toFixed(1)}%)`
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: getCssVar('--chart-grid') }, ticks: { color: getCssVar('--chart-tick'), stepSize: 10 } },
+                    x: { grid: { display: false }, ticks: { color: getCssVar('--chart-tick') } }
+                }
             }
         });
 
-        // 3. Mini Rings (Doughnut) Helper Function
-        function createRing(id, val, color = '#ff4d4d') {
+        // C. Mini Rings Jabatan
+        function createRing(id, val, color) {
             new Chart(document.getElementById(id), {
                 type: 'doughnut',
                 data: {
                     datasets: [{
-                        data: [val, 100-val],
-                        backgroundColor: [color, 'rgba(255,255,255,0.1)'],
+                        data: [val, Math.max(0, 69 - val)],
+                        backgroundColor: [color, 'rgba(148, 163, 184, 0.16)'],
                         borderWidth: 0
                     }]
                 },
-                options: { cutout: '70%', plugins: { tooltip: {enabled: false}, legend: {display: false} } }
+                options: {
+                    cutout: '76%',
+                    plugins: { tooltip: { enabled: false }, legend: { display: false } }
+                }
             });
         }
+        createRing('ring1', 1, '#94a3b8');
+        createRing('ring2', 12, '#f5b942');
+        createRing('ring3', 32, '#38bdf8');
+        createRing('ring4', 22, '#2dd4bf');
 
-        createRing('ring1', 1, '#ffffff');
-        createRing('ring2', 12, '#ff4d4d');
-        createRing('ring3', 34, '#ffffff');
-        createRing('ring4', 20, '#ffffff');
+        // D. Grafik JFT (7 Jabatan Fungsional Tertentu)
+        // Ganti angka pada array 'count' sesuai data riil di kantor Anda
+        const jftItems = [
+            { label: 'PK / APK', count: 21, color: '#f5b942' },
+            { label: 'PRAKOM', count: 2, color: '#38bdf8' },
+            { label: 'STATISTISI', count: 1, color: '#2dd4bf' },
+            { label: 'ANALIS SDM', count: 2, color: '#a78bfa' },
+            { label: 'ARSIPARIS', count: 2, color: '#fb7185' },
+            { label: 'HUMAS', count: 2, color: '#34d399' },
+            { label: 'PRANATA KEU. APBN', count: 2, color: '#fb923c' }
+        ];
+        const jftTotal = jftItems.reduce((sum, item) => sum + item.count, 0);
 
-        // 4. Tren Jumlah Pegawai (Line Chart)
-        new Chart(document.getElementById('trenPegawaiChart'), {
-            type: 'line',
-            data: {
-                labels: ['2022', '2023', '2024', '2025', '2026'],
-                datasets: [{
-                    label: 'Total Pegawai',
-                    data: [54, 52, 61, 62, 69],
-                    borderColor: '#00ff66',
-                    backgroundColor: 'rgba(0, 255, 102, 0.1)',
-                    fill: true,
-                    tension: 0.3,
-                    borderWidth: 3,
-                    pointBackgroundColor: '#ffffff',
-                    pointHoverRadius: 7
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: {
-                        beginAtZero: false,
-                        grid: { color: 'rgba(255,255,255,0.05)' }
-                    },
-                    x: { grid: { display: false } }
-                }
-            }
+        // Render daftar ringkasan otomatis di samping grafik
+        const jftLegendList = document.getElementById('jftLegendList');
+        jftItems.forEach(item => {
+            const pct = ((item.count / jftTotal) * 100).toFixed(1);
+            jftLegendList.innerHTML += `
+                <div class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-slate-500/20 bg-slate-500/5 hover:border-amber-400/50 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color};"></span>
+                        <span class="text-xs font-semibold">${item.label}</span>
+                    </div>
+                    <div class="text-right text-xs">
+                        <span class="font-extrabold">${item.count}</span>
+                        <span class="text-muted-custom ml-1">(${pct}%)</span>
+                    </div>
+                </div>
+            `;
         });
+
+        let jftChart;
+        function buildJftChart(type = 'bar') {
+            if (jftChart) jftChart.destroy();
+            const jftCtx = document.getElementById('jftChart').getContext('2d');
+            const isBar = type === 'bar';
+
+            jftChart = new Chart(jftCtx, {
+                type: type,
+                data: {
+                    labels: jftItems.map(i => i.label),
+                    datasets: [{
+                        label: 'Jumlah Pegawai',
+                        data: jftItems.map(i => i.count),
+                        backgroundColor: jftItems.map(i => i.color),
+                        borderColor: isBar ? 'transparent' : '#071326',
+                        borderWidth: isBar ? 0 : 2,
+                        borderRadius: isBar ? 8 : 0,
+                        maxBarThickness: 28,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    indexAxis: isBar ? 'y' : 'x',
+                    maintainAspectRatio: false,
+                    cutout: isBar ? undefined : '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.raw} Pegawai (${((ctx.raw / jftTotal) * 100).toFixed(1)}%)`
+                            }
+                        }
+                    },
+                    scales: isBar ? {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: getCssVar('--chart-grid') },
+                            ticks: { color: getCssVar('--chart-tick'), precision: 0 }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: getCssVar('--chart-tick'), font: { weight: '600', size: 11 } }
+                        }
+                    } : {}
+                }
+            });
+        }
+        buildJftChart('bar');
+
+        function switchJftChart(type) {
+            document.getElementById('jftBarBtn').classList.toggle('active', type === 'bar');
+            document.getElementById('jftDoughnutBtn').classList.toggle('active', type === 'doughnut');
+            buildJftChart(type);
+        }
+
+        // E. Tren Jumlah Pegawai
+        let trendChart;
+        function buildTrendChart(type = 'line') {
+            if (trendChart) trendChart.destroy();
+            const trenCtx = document.getElementById('trenPegawaiChart').getContext('2d');
+            const trenGrad = trenCtx.createLinearGradient(0, 0, 0, 260);
+            trenGrad.addColorStop(0, 'rgba(45, 212, 191, 0.35)');
+            trenGrad.addColorStop(1, 'rgba(45, 212, 191, 0)');
+
+            trendChart = new Chart(trenCtx, {
+                type: type,
+                data: {
+                    labels: ['2022', '2023', '2024', '2025', '2026'],
+                    datasets: [{
+                        label: 'Total Pegawai',
+                        data: [54, 52, 61, 62, 69],
+                        borderColor: '#2dd4bf',
+                        backgroundColor: type === 'line' ? trenGrad : 'rgba(45, 212, 191, 0.65)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: type === 'line' ? 3 : 1,
+                        borderRadius: type === 'bar' ? 10 : 0,
+                        pointBackgroundColor: '#f5b942',
+                        pointRadius: 5,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: type === 'bar',
+                            suggestedMin: type === 'line' ? 48 : 0,
+                            suggestedMax: 74,
+                            grid: { color: getCssVar('--chart-grid') },
+                            ticks: { color: getCssVar('--chart-tick') }
+                        },
+                        x: { grid: { display: false }, ticks: { color: getCssVar('--chart-tick') } }
+                    }
+                }
+            });
+        }
+        buildTrendChart('line');
+
+        function switchTrendChart(type) {
+            document.getElementById('trendLineBtn').classList.toggle('active', type === 'line');
+            document.getElementById('trendBarBtn').classList.toggle('active', type === 'bar');
+            buildTrendChart(type);
+        }
+
+        function updateChartTheme() {
+            const grid = getCssVar('--chart-grid');
+            const tick = getCssVar('--chart-tick');
+            [pendidikanChart, trendChart].forEach(chart => {
+                if (!chart) return;
+                chart.options.scales.y.grid.color = grid;
+                chart.options.scales.y.ticks.color = tick;
+                chart.options.scales.x.ticks.color = tick;
+                chart.update();
+            });
+            if (jftChart && jftChart.config.type === 'bar') {
+                jftChart.options.scales.x.grid.color = grid;
+                jftChart.options.scales.x.ticks.color = tick;
+                jftChart.options.scales.y.ticks.color = tick;
+                jftChart.update();
+            }
+        }
     </script>
 </body>
 </html>
