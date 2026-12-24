@@ -220,6 +220,16 @@
                     <button class="theme-btn" onclick="setTheme('light')" id="btn-light">Light</button>
                 </div>
 
+                <!-- Tombol Sumber Data ke Google Spreadsheet -->
+                <a href="https://docs.google.com/spreadsheets/d/10t--NmAI36SYW5YC-RouZIt4VvPFWnPNR2LKMs4Iah0/edit?gid=1477860612#gid=1477860612" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold hover:scale-105 transition" style="color: var(--accent-1);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                    Sumber Data
+                </a>
+
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
                     Update: 28 Desember 2026
@@ -424,7 +434,7 @@
                         <button class="theme-btn" id="jftDoughnutBtn" onclick="switchJftChart('doughnut')">Donat</button>
                     </div>
                     <span class="px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs font-bold">
-                        Total 32 JFT
+                        Total 42 JFT
                     </span>
                 </div>
             </div>
@@ -458,12 +468,31 @@
                         <button class="theme-btn" id="trendBarBtn" onclick="switchTrendChart('bar')">Batang</button>
                     </div>
                     <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-bold">
-                        ▲ +27,8%
+                        ▲ +24%
                     </span>
                 </div>
             </div>
             <div class="h-72">
                 <canvas id="trenPegawaiChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Kotak Quotes -->
+        <div class="glass-card p-7 w-full relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0" style="color: var(--accent-1);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                </div>
+                <div class="space-y-2 flex-1">
+                    <blockquote class="text-base md:text-lg font-semibold italic leading-relaxed">
+                        "Bukan sekadar grafik dan deretan angka, data statistik dapat dijadikan rujukan fondasi bagi setiap kebijakan yang membawa perubahan."
+                    </blockquote>
+                    <p class="text-xs font-bold uppercase tracking-widest text-muted-custom">
+                        — <span class="text-gold">Statistisi Bapas Kelas I Mataram</span>
+                    </p>
+                </div>
             </div>
         </div>
 
@@ -612,7 +641,7 @@
             data: {
                 labels: ['Laki-Laki', 'Perempuan'],
                 datasets: [{
-                    data: [42, 27],
+                    data: [45, 30],
                     backgroundColor: ['#38bdf8', '#f5b942'],
                     hoverOffset: 8,
                     borderWidth: 2,
@@ -646,7 +675,7 @@
                 labels: ['SMA', 'D-III', 'D-IV', 'S-1', 'S-2', 'S-3'],
                 datasets: [{
                     label: 'Jumlah ASN',
-                    data: [15, 2, 1, 47, 4, 0],
+                    data: [16, 3, 2, 41, 5, 0],
                     backgroundColor: eduGrad,
                     borderColor: '#f5b942',
                     borderWidth: 1,
@@ -696,13 +725,13 @@
         // D. Grafik JFT (7 Jabatan Fungsional Tertentu)
         // Ganti angka pada array 'count' sesuai data riil di kantor Anda
         const jftItems = [
-            { label: 'PK / APK', count: 21, color: '#f5b942' },
-            { label: 'PRAKOM', count: 2, color: '#38bdf8' },
+            { label: 'PK / APK', count: 39, color: '#f5b942' },
+            { label: 'PRAKOM', count: 1, color: '#38bdf8' },
             { label: 'STATISTISI', count: 1, color: '#2dd4bf' },
-            { label: 'ANALIS SDM', count: 2, color: '#a78bfa' },
-            { label: 'ARSIPARIS', count: 2, color: '#fb7185' },
-            { label: 'HUMAS', count: 2, color: '#34d399' },
-            { label: 'PRANATA KEU. APBN', count: 2, color: '#fb923c' }
+            { label: 'ANALIS SDM', count: 0, color: '#a78bfa' },
+            { label: 'ARSIPARIS', count: 0, color: '#fb7185' },
+            { label: 'HUMAS', count: 0, color: '#34d399' },
+            { label: 'PRANATA KEU. APBN', count: 1, color: '#fb923c' }
         ];
         const jftTotal = jftItems.reduce((sum, item) => sum + item.count, 0);
 
@@ -794,7 +823,7 @@
                     labels: ['2022', '2023', '2024', '2025', '2026'],
                     datasets: [{
                         label: 'Total Pegawai',
-                        data: [54, 52, 61, 62, 69],
+                        data: [54, 52, 61, 62, 75],
                         borderColor: '#2dd4bf',
                         backgroundColor: type === 'line' ? trenGrad : 'rgba(45, 212, 191, 0.65)',
                         fill: true,

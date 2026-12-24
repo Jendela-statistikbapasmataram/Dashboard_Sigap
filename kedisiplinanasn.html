@@ -1,285 +1,823 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistik Kedisiplinan - Bapas Mataram</title>
+    <title>Statistik Kedisiplinan - Bapas Kelas I Mataram</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & Chart.js & FontAwesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: '#ff4d4d',
+                        accentGlow: '#ff7676',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
         body {
-            /* Perpaduan radial gradient gelap-kebiruan dengan background utama untuk memberikan efek kedalaman (depth) */
-            background: radial-gradient(circle at 50% 0%, rgba(30, 30, 60, 0.6), rgba(10, 10, 12, 0.95)), 
+            background: radial-gradient(circle at 15% 15%, rgba(255, 77, 77, 0.12), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
+                        linear-gradient(135deg, rgba(10, 11, 18, 0.94), rgba(15, 17, 26, 0.97)),
                         url('Backroundutama.jpg') no-repeat center center fixed;
             background-size: cover;
-            color: white;
+            color: #f8fafc;
             min-height: 100vh;
-            font-family: 'Segoe UI', sans-serif;
-            position: relative;
             overflow-x: hidden;
         }
 
-        /* Ornamen Cahaya Abstrak di Latar Belakang (Menyala & Elegan) */
-        body::before, body::after {
-            content: "";
+        /* Subtle Ambient Glow Orbs */
+        .orb {
             position: fixed;
-            width: 400px;
-            height: 400px;
             border-radius: 50%;
-            filter: blur(120px);
+            filter: blur(130px);
             z-index: -1;
-            opacity: 0.25;
             pointer-events: none;
+            animation: float 10s ease-in-out infinite alternate;
         }
-        body::before {
-            top: -10%;
-            right: 10%;
-            background: #ff4d4d;
-        }
-        body::after {
-            bottom: 10%;
-            left: -5%;
-            background: #3b82f6;
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(25px) scale(1.06); }
         }
 
-        /* Glassmorphism Card Premium dengan Border Menyala Lembut */
+        /* Modern Glassmorphism Card */
         .glass-card {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 1.5rem;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
-        /* Efek Hover: Lebih menyala dengan pendaran merah neon tipis */
         .glass-card:hover {
-            border-color: rgba(255, 77, 77, 0.35);
-            box-shadow: 0 0 35px rgba(255, 77, 77, 0.15), inset 0 0 12px rgba(255, 77, 77, 0.05);
+            border-color: rgba(255, 77, 77, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 77, 77, 0.08);
             transform: translateY(-2px);
         }
 
-        /* Efek Teks Menyala (Glow Effect) */
-        .text-accent { 
-            color: #ff4d4d; 
-            text-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
-        }
-        .text-glow-green {
-            color: #4ade80;
-            text-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
-        }
-        .bg-accent { 
-            background: linear-gradient(90deg, #ff4d4d, #ff7676);
-            box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
-        }
-        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,77,77,0.5); }
+
+        .text-glow-red { text-shadow: 0 0 18px rgba(255, 77, 77, 0.45); }
+        .text-glow-green { text-shadow: 0 0 18px rgba(74, 222, 128, 0.45); }
+
+        /* Custom Table */
         .custom-table th {
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.4);
-            padding: 1.2rem 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: rgba(255, 255, 255, 0.45);
+            padding: 1rem 1.25rem;
             border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-weight: 600;
         }
         .custom-table td {
-            padding: 1.2rem 1rem;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
+            padding: 1.05rem 1.25rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: background 0.2s ease;
         }
-        .custom-table tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+
+        /* Animasi Baris Tabel Presensi Terlambat */
+        @keyframes slideInRow {
+            from {
+                opacity: 0;
+                transform: translateX(-16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .table-row-animated {
+            animation: slideInRow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+        .table-row-animated:hover {
+            transform: translateX(6px);
+            background: rgba(255, 77, 77, 0.08) !important;
+            box-shadow: inset 3px 0 0 #ff4d4d;
+        }
+
+        /* Animasi Kilau Cahaya Bergerak pada Nama Pegawai */
+        @keyframes shimmerName {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+        .emp-name-moving {
+            background: linear-gradient(
+                90deg,
+                #f8fafc 0%,
+                #f8fafc 35%,
+                #ff7676 50%,
+                #f8fafc 65%,
+                #f8fafc 100%
+            );
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmerName 3.5s linear infinite;
+            font-weight: 700;
+        }
+
+        /* Animasi Mengambang Tipis pada Avatar Inisial */
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .avatar-moving {
+            animation: floatAvatar 2.4s ease-in-out infinite;
+        }
+
+        /* Animasi Pulse Halus pada Badge Tanggal */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(255, 77, 77, 0); }
+        }
+        .badge-pulse {
+            animation: softPulse 2.5s infinite;
+        }
+
+        /* Smooth Fade In */
+        .fade-in {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Quotes Berjalan (Marquee) */
+        .quote-marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .quote-marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 4rem;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .quote-marquee-wrapper:hover .quote-marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-4 md:p-8 antialiased selection:bg-red-500/30 selection:text-white">
 
-    <div class="max-w-7xl mx-auto">
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
-            <div>
-                <h1 class="text-3xl font-bold tracking-tighter uppercase italic">
-                    Statistik Monitoring <span class="text-accent">Keterlambatan</span>
+    <!-- Background Orbs -->
+    <div class="orb w-96 h-96 bg-red-600/20 -top-20 -right-10"></div>
+    <div class="orb w-96 h-96 bg-blue-600/20 bottom-0 -left-20" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Header Section -->
+        <header class="glass-card p-5 md:p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 fade-in">
+            <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold tracking-wider uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Data Terkini • Desember 2026
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase">
+                    Statistik Monitoring <span class="text-accent text-glow-red">Keterlambatan</span>
                 </h1>
-                <p class="text-gray-400 text-sm">Periode Bulan Oktober 2026 • Bapas Kelas I Mataram</p>
+                <p class="text-slate-400 text-xs md:text-sm flex items-center gap-2">
+                    <i class="fas fa-building-columns text-slate-500"></i>
+                    Balai Pemasyarakatan Kelas I Mataram
+                </p>
             </div>
-            <div class="flex gap-3">
-                <!-- Link Google Drive -->
-                <a href="https://docs.google.com/spreadsheets/d/1NAWbV6bXIB_Rh_QwJIHd1wuBV0i_PMj2LCOCH8xGDyY/edit?gid=1775523017#gid=1775523017">
+
+            <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                <a href="https://docs.google.com/spreadsheets/d/1NAWbV6bXIB_Rh_QwJIHd1wuBV0i_PMj2LCOCH8xGDyY/edit?gid=1481725461#gid=1481725461" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex-1 lg:flex-none justify-center px-5 py-2.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 rounded-xl transition-all duration-300 flex items-center gap-2 text-xs md:text-sm font-semibold">
                     <i class="fab fa-google-drive"></i> Sumber Data
                 </a>
-                <a href="javascript:history.back()" class="px-6 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-white hover:text-black transition-all duration-300 flex items-center gap-2 text-sm uppercase font-semibold">
+                <a href="javascript:history.back()" 
+                   class="flex-1 lg:flex-none justify-center px-5 py-2.5 bg-white/5 hover:bg-white hover:text-slate-900 border border-white/10 rounded-xl transition-all duration-300 flex items-center gap-2 text-xs md:text-sm font-semibold">
                     <i class="fas fa-arrow-left"></i> Dashboard
                 </a>
             </div>
-        </div>
+        </header>
 
+        <!-- Main Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
-            <!-- Kolom Kiri -->
-            <div class="lg:col-span-4 space-y-6">
-                <!-- Rata-rata & Kedisiplinan -->
-                <div class="glass-card p-6">
-                    <p class="text-gray-400 text-xs uppercase mb-1 tracking-wider">Jumlah ASN Terlambat Bulan Oktober sampai hari ini</p>
-                    <h2 class="text-4xl font-bold text-accent">4<span class="text-sm font-normal opacity-60 text-white"> (Orang)</span></h2>
-                    <div class="w-full bg-white/5 h-1.5 mt-4 rounded-full overflow-hidden border border-white/5">
-                        <div class="bg-accent h-full" style="width: 3%"></div>
+            <!-- Left Column: KPI Cards -->
+            <div class="lg:col-span-4 space-y-5">
+                
+                <!-- Card 1: Total ASN Terlambat -->
+                <div class="glass-card p-6 relative overflow-hidden fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">ASN Terlambat (Desember)</p>
+                            <div class="flex items-baseline gap-2">
+                                <h2 class="text-5xl font-extrabold text-accent text-glow-red counter" data-target="1">0</h2>
+                                <span class="text-sm font-medium text-slate-400">Orang</span>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-accent text-xl">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                            <span>Rasio keterlambatan bulanan</span>
+                            <span class="text-red-400 font-semibold">~1%</span>
+                        </div>
+                        <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/5">
+                            <div class="bg-gradient-to-r from-red-500 to-rose-400 h-full rounded-full shadow-[0_0_12px_rgba(255,77,77,0.6)] transition-all duration-1000" style="width: 3%" id="lateBar"></div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Jumlah ASN Terlambat Per Bagian -->
-                <div class="glass-card p-6">
-                    <h3 class="text-xs font-semibold mb-4 border-b border-white/10 pb-2 uppercase tracking-widest italic text-gray-300">Jumlah Keterlamabatan ASN per Bagian</h3>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition">
-                            <p class="text-[10px] text-gray-400 uppercase tracking-wider">TU</p>
-                            <p class="text-xl font-bold mt-1">1</p>
+                <!-- Card 2: Tingkat Kedisiplinan -->
+                <div class="glass-card p-6 relative overflow-hidden fade-in" style="animation-delay: 0.25s;">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Tingkat Kedisiplinan</p>
+                            <div class="flex items-baseline gap-1">
+                                <h2 class="text-5xl font-extrabold text-emerald-400 text-glow-green counter" data-target="99">0</h2>
+                                <span class="text-2xl font-bold text-emerald-400/60">%</span>
+                            </div>
                         </div>
-                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-red-500/20 transition shadow-[inset_0_0_10px_rgba(255,77,77,0.02)]">
-                            <p class="text-[10px] text-gray-400 uppercase tracking-wider">BKD</p>
-                            <p class="text-xl font-bold text-accent mt-1">2</p>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
+                            <i class="fas fa-shield-check"></i>
                         </div>
-                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition">
-                            <p class="text-[10px] text-gray-400 uppercase tracking-wider">BKA</p>
-                            <p class="text-xl font-bold mt-1">1</p>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/5">
+                            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full shadow-[0_0_12px_rgba(52,211,153,0.5)] transition-all duration-1000" style="width: 0%" id="disciplineBar"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tingkat Kedisiplinan -->
-                <div class="glass-card p-6">
-                    <p class="text-gray-400 text-xs uppercase mb-1 tracking-wider">Tingkat Kedisiplinan</p>
-                    <h2 class="text-4xl font-bold text-glow-green">94 <span class="font-normal opacity-50 text-white text-2xl">%</span></h2>
+                <!-- Card 3: Keterlambatan per Bagian -->
+                <div class="glass-card p-6 fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-xs font-bold mb-4 pb-3 border-b border-white/10 uppercase tracking-widest text-slate-300 flex items-center justify-between">
+                        <span>Keterlambatan per Bagian</span>
+                        <i class="fas fa-layer-group text-slate-500"></i>
+                    </h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="filterBySection('TU')" class="group text-center p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+                            <p class="text-[11px] font-semibold text-slate-400 group-hover:text-white uppercase tracking-wider">TU</p>
+                            <p class="text-2xl font-extrabold mt-1 text-white counter" data-target="0">0</p>
+                        </button>
+                        <button onclick="filterBySection('BKD')" class="group text-center p-3.5 rounded-2xl bg-red-500/[0.06] hover:bg-red-500/[0.12] border border-red-500/20 hover:border-red-500/40 transition-all cursor-pointer">
+                            <p class="text-[11px] font-semibold text-red-300 uppercase tracking-wider">BKD</p>
+                            <p class="text-2xl font-extrabold text-accent text-glow-red mt-1 counter" data-target="0">0</p>
+                        </button>
+                        <button onclick="filterBySection('BKA')" class="group text-center p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 hover:border-white/20 transition-all cursor-pointer">
+                            <p class="text-[11px] font-semibold text-slate-400 group-hover:text-white uppercase tracking-wider">BKA</p>
+                            <p class="text-2xl font-extrabold mt-1 text-white counter" data-target="1">0</p>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Keterangan Tidak Hadir -->
-                <div class="glass-card p-6">
-                    <h3 class="text-sm font-semibold mb-4 border-b border-white/10 pb-2 uppercase italic text-gray-300">Total Keterangan tidak hadir</h3>
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div> Cuti</span>
-                            <span class="font-bold text-gray-200">24 Orang</span>
+                <!-- Card 4: Keterangan Tidak Hadir -->
+                <div class="glass-card p-6 fade-in" style="animation-delay: 0.25s;">
+                    <h3 class="text-xs font-bold mb-4 pb-3 border-b border-white/10 uppercase tracking-widest text-slate-300 flex items-center justify-between">
+                        <span>Total Ketidakhadiran</span>
+                        <i class="fas fa-clipboard-list text-slate-500"></i>
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-sm">
+                            <span class="flex items-center gap-3 text-slate-300">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"></span> Cuti
+                            </span>
+                            <span class="font-bold text-white">21 <span class="text-xs font-normal text-slate-400">Orang</span></span>
                         </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.6)]"></div> Sakit</span>
-                            <span class="font-bold text-gray-200">5 Orang</span>
+                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-sm">
+                            <span class="flex items-center gap-3 text-slate-300">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]"></span> Sakit
+                            </span>
+                            <span class="font-bold text-white">6 <span class="text-xs font-normal text-slate-400">Orang</span></span>
                         </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]"></div> Terlambat</span>
-                            <span class="font-bold text-red-400">4 Orang</span>
+                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-red-500/[0.05] border border-red-500/15 text-sm">
+                            <span class="flex items-center gap-3 text-red-200">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span> Terlambat
+                            </span>
+                            <span class="font-bold text-red-400">1 <span class="text-xs font-normal text-red-300/70">Orang</span></span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Charts & Table (Right) -->
+            <!-- Right Column: Interactive Charts & Table -->
             <div class="lg:col-span-8 space-y-6">
-                <!-- Tren Mingguan -->
-                <div class="glass-card p-8">
-                    <h2 class="text-lg font-bold mb-6 italic uppercase tracking-wide">Tren ASN Terlambat Mingguan <span class="text-accent text-xs not-italic font-normal ml-2 opacity-60">(Jumlah ASN Terakumulasi)</span></h2>
-                    <div class="h-64">
-                        <canvas id="delayTrendChart"></canvas>
+                
+                <!-- Interactive Chart Card -->
+                <div class="glass-card p-6 md:p-7 fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold tracking-tight uppercase" id="chartTitle">
+                                Tren ASN Terlambat <span class="text-accent">Mingguan</span>
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5" id="chartSubtitle">Akumulasi jumlah keterlambatan per minggu di bulan Desember 2026</p>
+                        </div>
+                        <!-- Chart Switcher Buttons -->
+                        <div class="inline-flex flex-wrap p-1 bg-white/5 border border-white/10 rounded-xl gap-1">
+                            <button id="btnTrend" onclick="switchChart('trend')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white shadow-lg transition-all">
+                                <i class="fas fa-chart-line mr-1.5"></i> Mingguan
+                            </button>
+                            <button id="btnMonthly" onclick="switchChart('monthly')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                <i class="fas fa-calendar-alt mr-1.5"></i> Bulanan
+                            </button>
+                            <button id="btnDist" onclick="switchChart('distribution')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                <i class="fas fa-chart-pie mr-1.5"></i> Proporsi
+                            </button>
+                        </div>
+                    </div>
+                    <div class="h-64 md:h-72 relative">
+                        <canvas id="mainChart"></canvas>
                     </div>
                 </div>
 
-                <!-- Tabel Konten -->
-                <div class="glass-card overflow-hidden">
-                    <div class="p-6 border-b border-white/10 flex justify-between items-center">
-                        <h2 class="font-bold italic uppercase tracking-wider">Top <span class="text-accent">Presensi</span> Terlambat Bulan Oktober</h2>
-                        <span class="text-[10px] px-3 py-1 bg-white/5 border border-white/10 rounded-full text-gray-400 font-medium">updated</span>
+                <!-- Interactive Table Card -->
+                <div class="glass-card overflow-hidden fade-in" style="animation-delay: 0.3s;">
+                    <div class="p-5 md:p-6 border-b border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold uppercase tracking-tight">
+                                Daftar <span class="text-accent">Presensi Terlambat</span>
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Menampilkan <span id="rowCount" class="text-white font-semibold">4</span> pegawai</p>
+                        </div>
+
+                        <!-- Search & Filter Controls -->
+                        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+                            <div class="relative flex-1 md:w-56">
+                                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="searchInput" placeholder="Cari nama pegawai..." 
+                                       class="w-full pl-9 pr-3.5 py-2 bg-white/5 border border-white/10 focus:border-red-500/50 focus:outline-none rounded-xl text-xs text-white placeholder-slate-500 transition-colors">
+                            </div>
+                            <select id="roleFilter" class="px-3.5 py-2 bg-slate-900/90 border border-white/10 focus:border-red-500/50 focus:outline-none rounded-xl text-xs text-slate-200 cursor-pointer">
+                                <option value="all">Semua Jabatan</option>
+                                <option value="Pembimbing Kemasyarakatan">Pembimbing Kemasyarakatan</option>
+                                <option value="Struktural">Struktural</option>
+                            </select>
+                        </div>
                     </div>
+
                     <div class="overflow-x-auto">
                         <table class="w-full custom-table text-sm text-left">
                             <thead>
                                 <tr>
                                     <th>Pegawai</th>
-                                    <th>Frekuensi terlambat</th>
+                                    <th>Frekuensi</th>
                                     <th>Jabatan</th>
-                                    <th>Keterangan</th>
+                                    <th class="text-right">Tanggal</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-white/[0.02]">
-                                <tr>
-                                <td class="font-semibold text-gray-200">URBAN MURDANIL</td>
-                                    <td>1 hari</td>
-                                    <td class="text-gray-400">Pembimbing Kemasyarakatan</td>
-                                    <td><span class="px-2 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-medium rounded uppercase tracking-wider">02 Oktober</span></td>
-                                <tr>
-                                <td class="font-semibold text-gray-200">SELAMAT RIADI</td>
-                                    <td>1 hari</td>
-                                    <td class="text-gray-400">Struktural</td>
-                                    <td><span class="px-2 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-medium rounded uppercase tracking-wider">07 Oktober</span></td>
-                                <tr>
-                                <td class="font-semibold text-gray-200">NOVA TIKA UDAYANI</td>
-                                    <td>1 hari</td>
-                                    <td class="text-gray-400">Pembimbing Kemasyarakatan</td>
-                                    <td><span class="px-2 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-medium rounded uppercase tracking-wider">07 Oktober</span></td>
-                                <tr>
-                                <td class="font-semibold text-gray-200">INDRIAWATI</td>
-                                    <td>1 hari</td>
-                                    <td class="text-gray-400">Struktural</td>
-                                    <td><span class="px-2 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-medium rounded uppercase tracking-wider">22 Oktober</span></td>
-                                
-                                <tr>
-                                    <td class="font-semibold text-gray-600">-</td>
-                                    <td class="text-gray-600">-</td>
-                                    <td class="text-gray-600">-</td>
-                                    <td class="text-gray-600">-</td>
-                                </tr>
+                            <tbody id="tableBody" class="divide-y divide-white/[0.03]">
+                                <!-- Data dirender via JavaScript -->
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Tren Rekapan Keterlambatan Tiap Bulan (Full Width) -->
+        <section class="glass-card p-6 md:p-7 fade-in" style="animation-delay: 0.35s;">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                <div>
+                    <h2 class="text-lg font-bold tracking-tight uppercase flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-sm">
+                            <i class="fas fa-chart-column"></i>
+                        </span>
+                        Tren Rekapan Keterlambatan <span class="text-blue-400">Tiap Bulan</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Rekapitulasi jumlah ASN terlambat per bulan dari Januari s.d. Desember 2026</p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-semibold">
+                    <i class="fas fa-info-circle"></i>
+                    Rata-rata: <span id="monthlyAvg" class="text-white font-bold">-</span> / bulan
+                </div>
+            </div>
+            <div class="h-64 md:h-72 relative">
+                <canvas id="monthlyTrendChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Quotes Section (Animasi Bergerak / Marquee) -->
+        <section class="glass-card py-5 md:py-6 px-4 relative overflow-hidden fade-in" style="animation-delay: 0.4s;">
+            <div class="flex items-center gap-4">
+                <!-- Ikon Statis di Kiri -->
+                <div class="shrink-0 w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-accent z-10 shadow-lg">
+                    <i class="fas fa-quote-left text-sm"></i>
+                </div>
+
+                <!-- Area Teks Berjalan -->
+                <div class="quote-marquee-wrapper w-full">
+                    <div class="quote-marquee-track text-sm md:text-lg font-medium text-slate-100 italic tracking-wide">
+                        <!-- Set 1 -->
+                        <span class="flex items-center gap-4">
+                            "Datang lebih awal, pulang membawa keberkahan, Pastikan dibulan ini tidak ada waktu untuk datang terlambat."
+                            <span class="text-xs font-bold not-italic tracking-widest uppercase text-red-400">— Statistisi Bapas Kelas I Mataram</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-500 pt-2 pb-6">
+            © 2027 Statistik Balai Pemasyarakatan Kelas I Mataram • Dashboard Monitoring Kedisiplinan ASN
+        </footer>
     </div>
 
     <script>
-        Chart.defaults.color = 'rgba(255,255,255,0.4)';
-        Chart.defaults.font.family = 'Segoe UI';
+        // 1. Data Pegawai Terlambat (Oktober 2026)
+        const lateData = [
+            { name: 'NAOVAL YUSFI MUTTAQIN', freq: '1 hari', role: 'Pembimbing Kemasyarakatan', date: '10 Desember' },
+           
+        ];
 
-        const ctx = document.getElementById('delayTrendChart').getContext('2d');
-        
-        // Membuat gradasi area chart yang lebih vibrant/menyala
-        const gradient = ctx.createLinearGradient(0, 0, 0, 250);
-        gradient.addColorStop(0, 'rgba(255, 77, 77, 0.35)');
-        gradient.addColorStop(1, 'rgba(255, 77, 77, 0)');
+        // 2. Data Rekapan Keterlambatan Tiap Bulan 2026 (Januari s.d. Desember)
+        // Silakan sesuaikan angka bulan Nov & Des sesuai data real dari spreadsheet Anda
+        const monthlyLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const monthlyValues = [0, 0, 0, 0, 6, 4, 5, 0, 1, 4, 4, 1];
 
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['Minggu I', 'Minggu II', 'Minggu III', 'Minggu IV'],
-                datasets: [{
-                    label: 'Total Keterlambatan',
-                    data: [3, 0, 1, 0],
-                    borderColor: '#ff4d4d',
-                    backgroundColor: gradient,
-                    fill: true,
-                    tension: 0.4,
-                    borderWidth: 3,
-                    pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#ff4d4d',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 8,
-                    pointHoverBackgroundColor: '#ff4d4d',
-                    pointHoverBorderColor: '#fff'
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: { 
-                        beginAtZero: true, 
-                        max: 5,
-                        ticks: { stepSize: 1 },
-                        grid: { color: 'rgba(255,255,255,0.04)' } 
-                    },
-                    x: { grid: { display: false } }
-                }
+        // Hitung rata-rata bulanan secara otomatis
+        const totalLateYear = monthlyValues.reduce((acc, val) => acc + val, 0);
+        const avgLate = (totalLateYear / monthlyValues.length).toFixed(1);
+        document.getElementById('monthlyAvg').textContent = `${avgLate} orang`;
+
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const roleFilter = document.getElementById('roleFilter');
+        const rowCount = document.getElementById('rowCount');
+
+        function renderTable(data) {
+            if (data.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-8 text-slate-500 text-xs">
+                            <i class="fas fa-inbox text-2xl mb-2 block opacity-40"></i>
+                            Tidak ada data pegawai yang cocok dengan pencarian.
+                        </td>
+                    </tr>`;
+                rowCount.textContent = '0';
+                return;
             }
+
+            tableBody.innerHTML = data.map((item, index) => `
+                <tr class="table-row-animated cursor-pointer" style="animation-delay: ${index * 120}ms;">
+                    <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <span class="avatar-moving w-8 h-8 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-xs font-bold shrink-0" style="animation-delay: ${index * 0.3}s;">
+                                ${item.name.charAt(0)}
+                            </span>
+                            <span class="emp-name-moving" style="animation-delay: ${index * 0.4}s;">${item.name}</span>
+                        </div>
+                    </td>
+                    <td class="text-slate-300 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-xs">
+                            <i class="fas fa-clock text-red-400 text-[10px] animate-pulse"></i> ${item.freq}
+                        </span>
+                    </td>
+                    <td class="text-slate-400 text-xs md:text-sm">${item.role}</td>
+                    <td class="text-right whitespace-nowrap">
+                        <span class="badge-pulse inline-block px-2.5 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-semibold rounded-lg uppercase tracking-wider">
+                            ${item.date}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+            rowCount.textContent = data.length;
+        }
+
+        function applyFilters() {
+            const keyword = searchInput.value.toLowerCase().trim();
+            const selectedRole = roleFilter.value;
+
+            const filtered = lateData.filter(item => {
+                const matchName = item.name.toLowerCase().includes(keyword) || item.date.toLowerCase().includes(keyword);
+                const matchRole = selectedRole === 'all' || item.role === selectedRole;
+                return matchName && matchRole;
+            });
+
+            renderTable(filtered);
+        }
+
+        function filterBySection(section) {
+            searchInput.value = '';
+            roleFilter.value = 'all';
+            renderTable(lateData);
+            document.getElementById('tableBody').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        roleFilter.addEventListener('change', applyFilters);
+        renderTable(lateData);
+
+        // 3. Animasi Count-Up & Progress Bar
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 900;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = target / steps;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(current);
+                }
+            }, stepTime);
         });
+
+        setTimeout(() => {
+            document.getElementById('disciplineBar').style.width = '94%';
+        }, 250);
+
+        // 4. Interactive Main Chart (Mingguan, Bulanan, Proporsi)
+        Chart.defaults.color = 'rgba(255,255,255,0.5)';
+        Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif';
+
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        let currentChart = null;
+
+        function createTrendChart() {
+            const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+            gradient.addColorStop(0, 'rgba(255, 77, 77, 0.35)');
+            gradient.addColorStop(1, 'rgba(255, 77, 77, 0.0)');
+
+            return new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Minggu I', 'Minggu II', 'Minggu III', 'Minggu IV'],
+                    datasets: [{
+                        label: 'Jumlah ASN Terlambat',
+                        data: [0, 1, 0, 0],
+                        borderColor: '#ff4d4d',
+                        backgroundColor: gradient,
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#ff4d4d',
+                        pointBorderWidth: 2.5,
+                        pointRadius: 5,
+                        pointHoverRadius: 9,
+                        pointHoverBackgroundColor: '#ff4d4d',
+                        pointHoverBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    interaction: { intersect: false, mode: 'index' },
+                    // Animasi garis & titik bergerak berulang (loop)
+                    animations: {
+                        tension: {
+                            duration: 2000,
+                            easing: 'easeInOutSine',
+                            from: 0.55,
+                            to: 0.25,
+                            loop: true
+                        },
+                        radius: {
+                            duration: 1200,
+                            easing: 'easeInOutQuad',
+                            from: 4,
+                            to: 7,
+                            loop: true
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                            borderColor: 'rgba(255,77,77,0.3)',
+                            borderWidth: 1,
+                            padding: 12,
+                            cornerRadius: 10
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: { stepSize: 1 },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function createMonthlyLineChart(canvasCtx) {
+            let delayed;
+
+            return new Chart(canvasCtx, {
+                type: 'bar',
+                data: {
+                    labels: monthlyLabels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Garis Tren',
+                            data: monthlyValues,
+                            borderColor: '#60a5fa',
+                            borderWidth: 2.5,
+                            tension: 0.4,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#3b82f6',
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            pointHoverRadius: 9,
+                            pointHoverBackgroundColor: '#ff4d4d',
+                            pointHoverBorderColor: '#fff',
+                            pointHoverBorderWidth: 3,
+                            fill: false,
+                            // Animasi gelombang garis & titik terus bergerak
+                            animations: {
+                                tension: {
+                                    duration: 2200,
+                                    easing: 'easeInOutSine',
+                                    from: 0.55,
+                                    to: 0.2,
+                                    loop: true
+                                },
+                                radius: {
+                                    duration: 1400,
+                                    easing: 'easeInOutQuad',
+                                    from: 4,
+                                    to: 6.5,
+                                    loop: true
+                                }
+                            }
+                        },
+                        {
+                            type: 'bar',
+                            label: 'ASN Terlambat',
+                            data: monthlyValues,
+                            backgroundColor: monthlyValues.map((_, i) => i === monthlyValues.length - 1 ? 'rgba(255, 77, 77, 0.75)' : 'rgba(59, 130, 246, 0.35)'),
+                            borderColor: monthlyValues.map((_, i) => i === monthlyValues.length - 1 ? '#ff4d4d' : 'rgba(96, 165, 250, 0.6)'),
+                            borderWidth: 1.5,
+                            borderRadius: 8,
+                            barPercentage: 0.6,
+                            hoverBackgroundColor: '#ff4d4d',
+                            hoverBorderColor: '#ffffff',
+                            hoverBorderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    interaction: { intersect: false, mode: 'index' },
+                    animation: {
+                        onComplete: () => {
+                            delayed = true;
+                        },
+                        delay: (context) => {
+                            let delay = 0;
+                            if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                                delay = context.dataIndex * 120 + context.datasetIndex * 100;
+                            }
+                            return delay;
+                        },
+                        duration: 900,
+                        easing: 'easeOutElastic'
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            borderColor: 'rgba(96, 165, 250, 0.5)',
+                            borderWidth: 1.5,
+                            padding: 12,
+                            cornerRadius: 10,
+                            titleFont: { size: 13, weight: 'bold' },
+                            bodyFont: { size: 12 },
+                            displayColors: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: 8,
+                            ticks: { stepSize: 1 },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function createDistributionChart() {
+            return new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cuti (21)', 'Sakit (6)', 'Terlambat (1)'],
+                    datasets: [{
+                        data: [21, 6, 1],
+                        backgroundColor: ['#10b981', '#fbbf24', '#ff4d4d'],
+                        borderColor: 'rgba(15, 23, 42, 0.8)',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 20, usePointStyle: true, font: { size: 12 } }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                            padding: 12,
+                            cornerRadius: 10
+                        }
+                    }
+                }
+            });
+        }
+
+        function switchChart(type) {
+            if (currentChart) currentChart.destroy();
+
+            const btnTrend = document.getElementById('btnTrend');
+            const btnMonthly = document.getElementById('btnMonthly');
+            const btnDist = document.getElementById('btnDist');
+            const title = document.getElementById('chartTitle');
+            const subtitle = document.getElementById('chartSubtitle');
+
+            // Reset button classes
+            const inactiveClass = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+            btnTrend.className = inactiveClass;
+            btnMonthly.className = inactiveClass;
+            btnDist.className = inactiveClass;
+
+            if (type === 'trend') {
+                currentChart = createTrendChart();
+                title.innerHTML = 'Tren ASN Terlambat <span class="text-accent">Mingguan</span>';
+                subtitle.textContent = 'Akumulasi jumlah keterlambatan per minggu di bulan Oktober 2026';
+                btnTrend.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white shadow-lg transition-all';
+            } else if (type === 'monthly') {
+                currentChart = createMonthlyLineChart(ctx);
+                title.innerHTML = 'Tren Rekapan <span class="text-blue-400">Bulanan</span>';
+                subtitle.textContent = 'Rekapitulasi jumlah ASN terlambat dari Januari s.d. Desember 2026';
+                btnMonthly.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-500 text-white shadow-lg transition-all';
+            } else {
+                currentChart = createDistributionChart();
+                title.innerHTML = 'Proporsi <span class="text-emerald-400">Ketidakhadiran</span> ASN';
+                subtitle.textContent = 'Perbandingan jumlah Cuti, Sakit, dan Terlambat bulan Oktober 2026';
+                btnDist.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-white shadow-lg transition-all';
+            }
+        }
+
+        // Load Default Main Chart
+        currentChart = createTrendChart();
+
+        // 5. Load Dedicated Full-Width Monthly Trend Chart
+        const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+        createMonthlyLineChart(monthlyCtx);
     </script>
 </body>
 </html>
