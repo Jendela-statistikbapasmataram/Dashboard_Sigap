@@ -150,6 +150,14 @@
             pointer-events: none;
         }
 
+        .ring-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.12); opacity: 0.85; }
+        }
+
         .donut-center-info {
             position: absolute;
             inset: 0;
@@ -160,7 +168,15 @@
             pointer-events: none;
         }
 
-        /* Tombol Switcher Tema & Toggle Chart */
+        .chart-pulse-wrap {
+            position: relative;
+            animation: chartBreath 4s ease-in-out infinite;
+        }
+        @keyframes chartBreath {
+            0%, 100% { filter: drop-shadow(0 0 0px rgba(245, 185, 66, 0)); }
+            50% { filter: drop-shadow(0 0 10px rgba(245, 185, 66, 0.16)); }
+        }
+
         .theme-btn {
             padding: 6px 12px;
             border-radius: 999px;
@@ -176,6 +192,21 @@
             color: #071326;
         }
         [data-theme="light"] .theme-btn.active { color: #ffffff; }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background-color: var(--accent-1);
+            margin-left: 3px;
+            vertical-align: -0.15em;
+            border-radius: 2px;
+            animation: blinkCursor 0.8s step-end infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
 
         /* Modal */
         .modal-backdrop {
@@ -197,6 +228,15 @@
             from { opacity: 0; }
             to { opacity: 1; }
         }
+
+        /* Transisi Halaman Detail Ruangan */
+        .page-fade {
+            animation: slideUpFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="p-4 md:p-8">
@@ -204,7 +244,10 @@
     <!-- Canvas animasi partikel halus -->
     <canvas id="bg-canvas"></canvas>
 
-    <div class="max-w-6xl mx-auto space-y-6 relative z-10">
+    <!-- ================================================== -->
+    <!-- HALAMAN UTAMA (DASHBOARD KOMPOSISI ASN)            -->
+    <!-- ================================================== -->
+    <div id="mainDashboardView" class="max-w-6xl mx-auto space-y-6 relative z-10 page-fade">
 
         <!-- Header Navigasi + Theme Switcher -->
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -252,9 +295,11 @@
                             <span class="text-sm font-bold uppercase tracking-wider text-muted-custom">Orang</span>
                         </div>
 
-                        <div class="relative h-60 mb-6">
+                        <div class="relative h-60 mb-6 chart-pulse-wrap">
                             <canvas id="genderChart"></canvas>
                             <div class="donut-center-info">
+                                <span class="text-[10px] uppercase tracking-widest text-muted-custom font-bold">Total</span>
+                                <span class="text-2xl font-extrabold text-gold ring-pulse">75</span>
                             </div>
                         </div>
                     </div>
@@ -262,7 +307,7 @@
                     <div class="space-y-3 pt-4 border-t border-slate-500/20">
                         <div class="flex justify-between items-center bg-sky-500/10 border border-sky-400/25 rounded-xl px-4 py-2.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
                                 <span class="text-sm font-semibold">Laki-Laki</span>
                             </div>
                             <div class="text-right">
@@ -273,7 +318,7 @@
 
                         <div class="flex justify-between items-center bg-amber-500/10 border border-amber-400/25 rounded-xl px-4 py-2.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
                                 <span class="text-sm font-semibold">Perempuan</span>
                             </div>
                             <div class="text-right">
@@ -300,7 +345,7 @@
                         </span>
                     </div>
 
-                    <div class="h-72">
+                    <div class="h-72 chart-pulse-wrap">
                         <canvas id="pendidikanChart"></canvas>
                     </div>
                     <p class="text-[11px] text-muted-custom mt-4 italic text-right">Sumber: Data Bezzetting Pegawai Desember 2026</p>
@@ -309,36 +354,36 @@
                 <!-- 4 Kartu Jabatan Interaktif -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='kepala.html'">
-                        <div class="relative w-16 h-16 mx-auto mb-3">
+                        <div class="relative w-16 h-16 mx-auto mb-3 chart-pulse-wrap">
                             <canvas id="ring1"></canvas>
-                            <div class="ring-center-label">1%</div>
+                            <div class="ring-center-label ring-pulse">1%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">Kepala</p>
                         <p class="text-xl font-extrabold mt-0.5"><span class="counter" data-target="1">0</span></p>
                     </div>
 
                     <div class="glass-card jabatan-card p-5 text-center border-b-4 border-amber-400" onclick="window.location.href='struktural.html'">
-                        <div class="relative w-16 h-16 mx-auto mb-3">
+                        <div class="relative w-16 h-16 mx-auto mb-3 chart-pulse-wrap">
                             <canvas id="ring2"></canvas>
-                            <div class="ring-center-label text-amber-400">17%</div>
+                            <div class="ring-center-label text-amber-400 ring-pulse">17%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">Struktural</p>
                         <p class="text-xl font-extrabold text-amber-400 mt-0.5"><span class="counter" data-target="12">0</span></p>
                     </div>
 
                     <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jftteknis.html'">
-                        <div class="relative w-16 h-16 mx-auto mb-3">
+                        <div class="relative w-16 h-16 mx-auto mb-3 chart-pulse-wrap">
                             <canvas id="ring3"></canvas>
-                            <div class="ring-center-label text-sky-400">56%</div>
+                            <div class="ring-center-label text-sky-400 ring-pulse">56%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFT / Teknis</p>
                         <p class="text-xl font-extrabold text-sky-400 mt-0.5"><span class="counter" data-target="42">0</span></p>
                     </div>
 
                     <div class="glass-card jabatan-card p-5 text-center" onclick="window.location.href='jfupelaksana.html'">
-                        <div class="relative w-16 h-16 mx-auto mb-3">
+                        <div class="relative w-16 h-16 mx-auto mb-3 chart-pulse-wrap">
                             <canvas id="ring4"></canvas>
-                            <div class="ring-center-label text-teal-400">26%</div>
+                            <div class="ring-center-label text-teal-400 ring-pulse">26%</div>
                         </div>
                         <p class="text-[11px] uppercase tracking-wider text-muted-custom font-semibold">JFU / Pelaksana</p>
                         <p class="text-xl font-extrabold text-teal-400 mt-0.5"><span class="counter" data-target="20">0</span></p>
@@ -354,7 +399,7 @@
                     <h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">
                         KOMPOSISI PEGAWAI <span class="text-gold">BERDASARKAN RUANGAN</span>
                     </h2>
-                    <p class="text-xs text-muted-custom mt-1">Klik salah satu ruangan (TU, BKD, BKA) untuk melihat ringkasan detail</p>
+                    <p class="text-xs text-muted-custom mt-1">Klik salah satu ruangan (TU, BKD, BKA) untuk melihat ringkasan & membuka halaman detail</p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-xs font-bold">
                     Total 75 ASN
@@ -362,7 +407,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div onclick="openRoomModal('TU', 19, '25%', 'ruangan-tu.html', 'Motor Penggerak di Balik Layar: Subbagian Tata Usaha mengawal urusan kepegawaian, keuangan, pengelolaan BMN, persuratan, kerumahtanggaan, hingga kehumasan. Guna mewujudkan tata kelola yang akuntabel, adaptif, dan berbasis data, saat ini unit ini diperkuat oleh 19 pegawai yang dikombinasikan 4 Pejabat struktural, 3 JFT di antaranya (1 Pranata Keuangan APBN, 1 Statistisi, dan 1 Pranata Komputer), serta 11 pelaksana yang sigap menopang operasional harian')" class="glass-card jabatan-card p-6 border-t-4 border-amber-400">
+                <div onclick="openRoomModal('TU')" class="glass-card jabatan-card p-6 border-t-4 border-amber-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
@@ -376,11 +421,11 @@
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full room-bar" data-width="29%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                        <div class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full room-bar" data-width="25%" style="width: 0; transition: width 1.2s ease-out;"></div>
                     </div>
                 </div>
 
-                <div onclick="openRoomModal('BKD', 26, '35%', 'ruangan-bkd.html', 'Ujung Tombak Reintegrasi Sosial: Seksi Bimbingan Klien Dewasa (BKD) mengawal layanan penelitian kemasyarakatan, pembimbingan, pendampingan, hingga pengawasan klien pemasyarakatan dewasa di seluruh wilayah kerja. Guna memastikan setiap klien siap kembali berdaya di tengah masyarakat, saat ini unit ini diperkuat oleh 26 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 20 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta dukungan 2 pelaksana registrasi yang sigap.')" class="glass-card jabatan-card p-6 border-t-4 border-sky-400">
+                <div onclick="openRoomModal('BKD')" class="glass-card jabatan-card p-6 border-t-4 border-sky-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -394,11 +439,11 @@
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-full room-bar" data-width="41%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                        <div class="h-full bg-gradient-to-r from-sky-500 to-sky-300 rounded-full room-bar" data-width="35%" style="width: 0; transition: width 1.2s ease-out;"></div>
                     </div>
                 </div>
 
-                <div onclick="openRoomModal('BKA', 25, '33%', 'ruangan-bka.html', 'Garda Terdepan Masa Depan Anak: Seksi Bimbingan Klien Anak (BKA) mengawal layanan penelitian kemasyarakatan, pendampingan, pembimbingan, hingga pengawasan bagi Anak yang Berhadapan dengan Hukum (ABH). Guna memastikan setiap proses berjalan humanis dan berpihak pada kepentingan terbaik anak, saat ini unit ini diperkuat oleh 25 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 19 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta 2 orang dukungan pelaksana registrasi yang sigap.')" class="glass-card jabatan-card p-6 border-t-4 border-teal-400">
+                <div onclick="openRoomModal('BKA')" class="glass-card jabatan-card p-6 border-t-4 border-teal-400">
                     <div class="flex items-start justify-between mb-4">
                         <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
@@ -412,7 +457,7 @@
                         <span class="text-xs text-muted-custom font-semibold">Pegawai</span>
                     </div>
                     <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-teal-500 to-teal-300 rounded-full room-bar" data-width="30%" style="width: 0; transition: width 1.2s ease-out;"></div>
+                        <div class="h-full bg-gradient-to-r from-teal-500 to-teal-300 rounded-full room-bar" data-width="33%" style="width: 0; transition: width 1.2s ease-out;"></div>
                     </div>
                 </div>
             </div>
@@ -425,7 +470,7 @@
                     <h2 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">
                         SEBARAN JABATAN FUNGSIONAL TERTENTU <span class="text-gold">(JFT)</span>
                     </h2>
-                    <p class="text-xs text-muted-custom mt-1">Rincian 7 jenis JFT: PK/APK, Prakom, Statistisi, Analis SDM, Arsiparis, Humas, dan Pranata Keuangan APBN</p>
+                    <p class="text-xs text-muted-custom mt-1">Sebaran Jabatan Fungsional Tertentu (JFT) di Bapas Kelas I Mataram</p>
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -440,19 +485,14 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Area Grafik JFT -->
-                <div class="lg:col-span-8 h-80">
+                <div class="lg:col-span-8 h-80 chart-pulse-wrap">
                     <canvas id="jftChart"></canvas>
                 </div>
-
-                <!-- Ringkasan Daftar JFT di Samping -->
-                <div class="lg:col-span-4 space-y-2.5" id="jftLegendList">
-                    <!-- Otomatis diisi oleh JavaScript agar selalu sinkron dengan grafik -->
-                </div>
+                <div class="lg:col-span-4 space-y-2.5" id="jftLegendList"></div>
             </div>
         </div>
 
-        <!-- Baris Bawah: Grafik Tren 5 Tahun (Dengan Toggle Tipe Grafik) -->
+        <!-- Baris Bawah: Grafik Tren 5 Tahun -->
         <div class="glass-card p-7 w-full">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
@@ -472,12 +512,12 @@
                     </span>
                 </div>
             </div>
-            <div class="h-72">
+            <div class="h-72 chart-pulse-wrap">
                 <canvas id="trenPegawaiChart"></canvas>
             </div>
         </div>
 
-        <!-- Kotak Quotes -->
+        <!-- Kotak Quotes dengan Efek Mengetik -->
         <div class="glass-card p-7 w-full relative overflow-hidden">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-4 text-center md:text-left">
                 <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0" style="color: var(--accent-1);">
@@ -486,8 +526,8 @@
                     </svg>
                 </div>
                 <div class="space-y-2 flex-1">
-                    <blockquote class="text-base md:text-lg font-semibold italic leading-relaxed">
-                        "Bukan sekadar grafik dan deretan angka, data statistik dapat dijadikan rujukan fondasi bagi setiap kebijakan yang membawa perubahan."
+                    <blockquote class="text-base md:text-lg font-semibold italic leading-relaxed min-h-[3.5rem] md:min-h-[3rem]">
+                        <span id="typing-quote"></span><span class="typing-cursor"></span>
                     </blockquote>
                     <p class="text-xs font-bold uppercase tracking-widest text-muted-custom">
                         — <span class="text-gold">Statistisi Bapas Kelas I Mataram</span>
@@ -498,7 +538,51 @@
 
     </div>
 
-    <!-- Modal Pop-up Detail Ruangan -->
+    <!-- ================================================== -->
+    <!-- HALAMAN DETAIL RUANGAN (TERBUKA OTOMATIS)          -->
+    <!-- ================================================== -->
+    <div id="roomDetailView" class="hidden max-w-5xl mx-auto space-y-6 relative z-10 page-fade">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <button onclick="backToDashboard()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-semibold hover:scale-105 transition cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Kembali ke Dashboard
+            </button>
+            <div class="flex items-center gap-3">
+                <span id="detailBadge" class="px-4 py-1.5 rounded-full text-xs font-bold border"></span>
+            </div>
+        </div>
+
+        <!-- Hero Card Ruangan -->
+        <div id="detailHeroCard" class="glass-card p-8 border-t-4">
+            <p id="detailSubtitle" class="text-xs font-bold uppercase tracking-widest mb-1"></p>
+            <h1 id="detailHeading" class="text-3xl md:text-4xl font-extrabold mb-3"></h1>
+            <p id="detailDesc" class="text-sm md:text-base text-muted-custom leading-relaxed"></p>
+        </div>
+
+        <!-- Statistik Angka Ruangan -->
+        <div id="detailStatsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+        <!-- Daftar Fokus Tugas & Komposisi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card p-7 space-y-4">
+                <h2 class="text-lg font-extrabold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" id="detailDot1"></span>
+                    Rincian Struktur Pegawai
+                </h2>
+                <div id="detailRoleList" class="space-y-3"></div>
+            </div>
+
+            <div class="glass-card p-7 space-y-4">
+                <h2 class="text-lg font-extrabold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" id="detailDot2"></span>
+                    Fokus Layanan & Tugas Pokok
+                </h2>
+                <ul id="detailTaskList" class="space-y-2.5 text-sm text-muted-custom"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Ringkasan Ruangan -->
     <div id="roomModal" class="modal-backdrop" onclick="if(event.target === this) closeRoomModal()">
         <div class="glass-card p-7 max-w-md w-full space-y-4 relative">
             <button onclick="closeRoomModal()" class="absolute top-4 right-4 text-muted-custom hover:text-amber-400 text-xl font-bold">&times;</button>
@@ -510,10 +594,10 @@
             </div>
             <p id="modalDesc" class="text-sm text-muted-custom leading-relaxed"></p>
             <div class="flex gap-3 pt-3">
-                <a id="modalLink" href="#" class="flex-1 text-center py-2.5 rounded-xl font-bold text-sm text-slate-950" style="background: var(--accent-1);">
+                <button id="modalOpenFullBtn" class="flex-1 text-center py-2.5 rounded-xl font-bold text-sm text-slate-950 cursor-pointer hover:opacity-90 transition" style="background: var(--accent-1);">
                     Buka Halaman Lengkap
-                </a>
-                <button onclick="closeRoomModal()" class="px-5 py-2.5 rounded-xl glass-card text-sm font-semibold">
+                </button>
+                <button onclick="closeRoomModal()" class="px-5 py-2.5 rounded-xl glass-card text-sm font-semibold cursor-pointer">
                     Tutup
                 </button>
             </div>
@@ -521,6 +605,100 @@
     </div>
 
     <script>
+        // ==========================================
+        // 0. DATA LENGKAP 3 RUANGAN (TU, BKD, BKA)
+        // ==========================================
+        const roomData = {
+            TU: {
+                code: 'TU',
+                fullName: 'Subbagian Tata Usaha (TU)',
+                count: 19,
+                pct: '25%',
+                accentColor: '#f5b942',
+                borderClass: 'border-amber-400',
+                badgeClass: 'bg-amber-500/15 border-amber-400/30 text-amber-400',
+                textClass: 'text-amber-400',
+                desc: 'Motor Penggerak di Balik Layar: Subbagian Tata Usaha mengawal urusan kepegawaian, keuangan, pengelolaan BMN, persuratan, kerumahtanggaan, hingga kehumasan. Guna mewujudkan tata kelola yang akuntabel, adaptif, dan berbasis data, saat ini unit ini diperkuat oleh 19 pegawai yang dikombinasikan 4 Pejabat struktural, 3 JFT di antaranya (1 Pranata Keuangan APBN, 1 Statistisi, dan 1 Pranata Komputer), serta 11 pelaksana yang sigap menopang operasional harian.',
+                stats: [
+                    { label: 'Total Pegawai', value: '19', sub: '25% dari Total ASN', colorClass: 'text-gold' },
+                    { label: 'Struktural', value: '4', sub: 'Pejabat', colorClass: 'text-amber-400' },
+                    { label: 'JFT / Teknis', value: '3', sub: 'Keu APBN, Statistisi, Prakom', colorClass: 'text-sky-400' },
+                    { label: 'Pelaksana (JFU)', value: '11', sub: 'Operasional Harian', colorClass: 'text-teal-400' }
+                ],
+                roles: [
+                    { name: 'Pejabat Struktural', count: '4 Orang', pct: 21, color: '#f5b942' },
+                    { name: 'Pranata Keuangan APBN', count: '1 Orang', pct: 5, color: '#fb923c' },
+                    { name: 'Statistisi', count: '1 Orang', pct: 5, color: '#2dd4bf' },
+                    { name: 'Pranata Komputer', count: '1 Orang', pct: 5, color: '#38bdf8' },
+                    { name: 'Pelaksana / JFU', count: '11 Orang', pct: 58, color: '#94a3b8' }
+                ],
+                tasks: [
+                    'Pengelolaan administrasi kepegawaian dan pengembangan SDM.',
+                    'Perencanaan, pelaksanaan, dan pelaporan keuangan serta anggaran.',
+                    'Pengelolaan Barang Milik Negara (BMN) dan kerumahtanggaan.',
+                    'Layanan persuratan, kearsipan, kehumasan, dan pelaporan statistik.'
+                ]
+            },
+            BKD: {
+                code: 'BKD',
+                fullName: 'Seksi Bimbingan Klien Dewasa (BKD)',
+                count: 26,
+                pct: '35%',
+                accentColor: '#38bdf8',
+                borderClass: 'border-sky-400',
+                badgeClass: 'bg-sky-500/15 border-sky-400/30 text-sky-400',
+                textClass: 'text-sky-400',
+                desc: 'Ujung Tombak Reintegrasi Sosial: Seksi Bimbingan Klien Dewasa (BKD) mengawal layanan penelitian kemasyarakatan, pembimbingan, pendampingan, hingga pengawasan klien pemasyarakatan dewasa di seluruh wilayah kerja. Guna memastikan setiap klien siap kembali berdaya di tengah masyarakat, saat ini unit ini diperkuat oleh 26 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 20 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta dukungan 2 pelaksana registrasi yang sigap.',
+                stats: [
+                    { label: 'Total Pegawai', value: '26', sub: '35% dari Total ASN', colorClass: 'text-sky-400' },
+                    { label: 'Struktural', value: '4', sub: 'Pejabat', colorClass: 'text-amber-400' },
+                    { label: 'PK & Asisten PK', value: '20', sub: 'Pembimbing Kemasyarakatan', colorClass: 'text-sky-400' },
+                    { label: 'Pelaksana (JFU)', value: '2', sub: 'Registrasi', colorClass: 'text-teal-400' }
+                ],
+                roles: [
+                    { name: 'Pejabat Struktural', count: '4 Orang', pct: 15, color: '#f5b942' },
+                    { name: 'Pembimbing Kemasyarakatan (PK) & APK', count: '20 Orang', pct: 77, color: '#38bdf8' },
+                    { name: 'Pelaksana Registrasi (JFU)', count: '2 Orang', pct: 8, color: '#2dd4bf' }
+                ],
+                tasks: [
+                    'Pelaksanaan Penelitian Kemasyarakatan (Litmas) klien dewasa.',
+                    'Pembimbingan kepribadian dan kemandirian bagi klien pemasyarakatan.',
+                    'Pendampingan dan pengawasan program reintegrasi sosial.',
+                    'Administrasi registrasi dan pemantauan wajib lapor klien dewasa.'
+                ]
+            },
+            BKA: {
+                code: 'BKA',
+                fullName: 'Seksi Bimbingan Klien Anak (BKA)',
+                count: 25,
+                pct: '33%',
+                accentColor: '#2dd4bf',
+                borderClass: 'border-teal-400',
+                badgeClass: 'bg-teal-500/15 border-teal-400/30 text-teal-400',
+                textClass: 'text-teal-400',
+                desc: 'Garda Terdepan Masa Depan Anak: Seksi Bimbingan Klien Anak (BKA) mengawal layanan penelitian kemasyarakatan, pendampingan, pembimbingan, hingga pengawasan bagi Anak yang Berhadapan dengan Hukum (ABH). Guna memastikan setiap proses berjalan humanis dan berpihak pada kepentingan terbaik anak, saat ini unit ini diperkuat oleh 25 pegawai—memadukan sinergi kepemimpinan 4 pejabat struktural, 19 Pembimbing Kemasyarakatan (PK) & Asisten PK, serta 2 orang dukungan pelaksana registrasi yang sigap.',
+                stats: [
+                    { label: 'Total Pegawai', value: '25', sub: '33% dari Total ASN', colorClass: 'text-teal-400' },
+                    { label: 'Struktural', value: '4', sub: 'Pejabat', colorClass: 'text-amber-400' },
+                    { label: 'PK & Asisten PK', value: '19', sub: 'Pembimbing Kemasyarakatan', colorClass: 'text-sky-400' },
+                    { label: 'Pelaksana (JFU)', value: '2', sub: 'Registrasi', colorClass: 'text-teal-400' }
+                ],
+                roles: [
+                    { name: 'Pejabat Struktural', count: '4 Orang', pct: 16, color: '#f5b942' },
+                    { name: 'Pembimbing Kemasyarakatan (PK) & APK', count: '19 Orang', pct: 76, color: '#2dd4bf' },
+                    { name: 'Pelaksana Registrasi (JFU)', count: '2 Orang', pct: 8, color: '#38bdf8' }
+                ],
+                tasks: [
+                    'Penelitian Kemasyarakatan (Litmas) bagi Anak yang Berhadapan dengan Hukum (ABH).',
+                    'Pendampingan pada setiap tahap peradilan pidana anak secara humanis.',
+                    'Pembimbingan dan pengawasan pelaksanaan putusan/kesepakatan diversi.',
+                    'Koordinasi perlindungan anak dengan lembaga sosial dan keluarga.'
+                ]
+            }
+        };
+
+        let activeRoomKey = null;
+
         // ==========================================
         // 1. THEME SWITCHER
         // ==========================================
@@ -539,18 +717,88 @@
         document.getElementById(`btn-${savedTheme}`)?.classList.add('active');
 
         // ==========================================
-        // 2. MODAL DETAIL RUANGAN
+        // 2. MODAL & NAVIGASI HALAMAN RUANGAN
         // ==========================================
-        function openRoomModal(name, count, pct, url, desc) {
-            document.getElementById('modalTitle').textContent = `Ruangan ${name}`;
-            document.getElementById('modalCount').textContent = count;
-            document.getElementById('modalPct').textContent = pct;
-            document.getElementById('modalDesc').textContent = desc;
-            document.getElementById('modalLink').setAttribute('href', url);
+        function openRoomModal(roomKey) {
+            const room = roomData[roomKey];
+            if (!room) return;
+            activeRoomKey = roomKey;
+            document.getElementById('modalTitle').textContent = `Ruangan ${room.code}`;
+            document.getElementById('modalCount').textContent = room.count;
+            document.getElementById('modalPct').textContent = room.pct;
+            document.getElementById('modalDesc').textContent = room.desc;
+            document.getElementById('modalOpenFullBtn').onclick = () => {
+                closeRoomModal();
+                openRoomPage(roomKey);
+            };
             document.getElementById('roomModal').classList.add('show');
         }
+
         function closeRoomModal() {
             document.getElementById('roomModal').classList.remove('show');
+        }
+
+        function openRoomPage(roomKey) {
+            const room = roomData[roomKey];
+            if (!room) return;
+
+            // Update Hero
+            const hero = document.getElementById('detailHeroCard');
+            hero.className = `glass-card p-8 border-t-4 ${room.borderClass}`;
+            
+            const badge = document.getElementById('detailBadge');
+            badge.className = `px-4 py-1.5 rounded-full text-xs font-bold border ${room.badgeClass}`;
+            badge.textContent = room.fullName;
+
+            const subtitle = document.getElementById('detailSubtitle');
+            subtitle.className = `text-xs font-bold uppercase tracking-widest mb-1 ${room.textClass}`;
+            subtitle.textContent = room.fullName;
+
+            document.getElementById('detailHeading').innerHTML = `Profil & Komposisi <span class="${room.textClass}">Ruangan ${room.code}</span>`;
+            document.getElementById('detailDesc').textContent = room.desc;
+            document.getElementById('detailDot1').style.backgroundColor = room.accentColor;
+            document.getElementById('detailDot2').style.backgroundColor = room.accentColor;
+
+            // Update Stats Cards
+            document.getElementById('detailStatsGrid').innerHTML = room.stats.map(s => `
+                <div class="glass-card p-6 text-center">
+                    <p class="text-xs uppercase tracking-wider text-muted-custom font-semibold">${s.label}</p>
+                    <p class="text-4xl font-extrabold ${s.colorClass} mt-2">${s.value}</p>
+                    <p class="text-xs text-muted-custom mt-1">${s.sub}</p>
+                </div>
+            `).join('');
+
+            // Update Role List
+            document.getElementById('detailRoleList').innerHTML = room.roles.map(r => `
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span>${r.name}</span>
+                        <span>${r.count}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-1000" style="width: ${r.pct}%; background-color: ${r.color};"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update Tasks
+            document.getElementById('detailTaskList').innerHTML = room.tasks.map(t => `
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${room.accentColor};"></span>
+                    <span>${t}</span>
+                </li>
+            `).join('');
+
+            // Ganti tampilan ke Halaman Detail
+            document.getElementById('mainDashboardView').classList.add('hidden');
+            document.getElementById('roomDetailView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToDashboard() {
+            document.getElementById('roomDetailView').classList.add('hidden');
+            document.getElementById('mainDashboardView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ==========================================
@@ -627,23 +875,23 @@
         });
 
         // ==========================================
-        // 5. CHART.JS
+        // 5. CHART.JS DENGAN ANIMASI HIDUP & BERDENYUT
         // ==========================================
         function getCssVar(name) {
             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         }
 
         Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+        const TOTAL_ASN = 75;
 
-        // A. Gender Chart
-        new Chart(document.getElementById('genderChart'), {
+        const genderChart = new Chart(document.getElementById('genderChart'), {
             type: 'doughnut',
             data: {
                 labels: ['Laki-Laki', 'Perempuan'],
                 datasets: [{
                     data: [45, 30],
                     backgroundColor: ['#38bdf8', '#f5b942'],
-                    hoverOffset: 8,
+                    hoverOffset: 10,
                     borderWidth: 2,
                     borderColor: '#071326'
                 }]
@@ -652,18 +900,19 @@
                 cutout: '72%',
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: { animateRotate: true, animateScale: true, duration: 1200 },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: ctx => ` ${ctx.label}: ${ctx.raw} Pegawai (${Math.round(ctx.raw / 69 * 100)}%)`
+                            label: ctx => ` ${ctx.label}: ${ctx.raw} Pegawai (${Math.round(ctx.raw / TOTAL_ASN * 100)}%)`
                         }
                     }
                 }
             }
         });
 
-        // B. Pendidikan Chart
+        const eduBaseData = [16, 3, 2, 41, 5, 0];
         const eduCtx = document.getElementById('pendidikanChart').getContext('2d');
         const eduGrad = eduCtx.createLinearGradient(0, 0, 0, 280);
         eduGrad.addColorStop(0, '#f5b942');
@@ -675,7 +924,7 @@
                 labels: ['SMA', 'D-III', 'D-IV', 'S-1', 'S-2', 'S-3'],
                 datasets: [{
                     label: 'Jumlah ASN',
-                    data: [16, 3, 2, 41, 5, 0],
+                    data: [...eduBaseData],
                     backgroundColor: eduGrad,
                     borderColor: '#f5b942',
                     borderWidth: 1,
@@ -689,41 +938,49 @@
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: ctx => ` ${ctx.raw} Pegawai (${(ctx.raw / 69 * 100).toFixed(1)}%)`
+                            label: ctx => {
+                                const realVal = eduBaseData[ctx.dataIndex];
+                                return ` ${realVal} Pegawai (${(realVal / TOTAL_ASN * 100).toFixed(1)}%)`;
+                            }
                         }
                     }
                 },
                 scales: {
-                    y: { beginAtZero: true, grid: { color: getCssVar('--chart-grid') }, ticks: { color: getCssVar('--chart-tick'), stepSize: 10 } },
+                    y: {
+                        beginAtZero: true,
+                        suggestedMax: 46,
+                        grid: { color: getCssVar('--chart-grid') },
+                        ticks: { color: getCssVar('--chart-tick'), stepSize: 10 }
+                    },
                     x: { grid: { display: false }, ticks: { color: getCssVar('--chart-tick') } }
                 }
             }
         });
 
-        // C. Mini Rings Jabatan
+        const ringCharts = [];
         function createRing(id, val, color) {
-            new Chart(document.getElementById(id), {
+            const rc = new Chart(document.getElementById(id), {
                 type: 'doughnut',
                 data: {
                     datasets: [{
-                        data: [val, Math.max(0, 69 - val)],
+                        data: [val, Math.max(0, TOTAL_ASN - val)],
                         backgroundColor: [color, 'rgba(148, 163, 184, 0.16)'],
                         borderWidth: 0
                     }]
                 },
                 options: {
                     cutout: '76%',
+                    rotation: 0,
                     plugins: { tooltip: { enabled: false }, legend: { display: false } }
                 }
             });
+            ringCharts.push(rc);
         }
         createRing('ring1', 1, '#94a3b8');
         createRing('ring2', 12, '#f5b942');
-        createRing('ring3', 32, '#38bdf8');
-        createRing('ring4', 22, '#2dd4bf');
+        createRing('ring3', 42, '#38bdf8');
+        createRing('ring4', 20, '#2dd4bf');
 
-        // D. Grafik JFT (7 Jabatan Fungsional Tertentu)
-        // Ganti angka pada array 'count' sesuai data riil di kantor Anda
         const jftItems = [
             { label: 'PK / APK', count: 39, color: '#f5b942' },
             { label: 'PRAKOM', count: 1, color: '#38bdf8' },
@@ -733,16 +990,16 @@
             { label: 'HUMAS', count: 0, color: '#34d399' },
             { label: 'PRANATA KEU. APBN', count: 1, color: '#fb923c' }
         ];
-        const jftTotal = jftItems.reduce((sum, item) => sum + item.count, 0);
+        const jftBaseData = jftItems.map(i => i.count);
+        const jftTotal = jftBaseData.reduce((sum, v) => sum + v, 0);
 
-        // Render daftar ringkasan otomatis di samping grafik
         const jftLegendList = document.getElementById('jftLegendList');
         jftItems.forEach(item => {
             const pct = ((item.count / jftTotal) * 100).toFixed(1);
             jftLegendList.innerHTML += `
                 <div class="flex items-center justify-between px-3.5 py-2 rounded-xl border border-slate-500/20 bg-slate-500/5 hover:border-amber-400/50 transition">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color};"></span>
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse" style="background:${item.color};"></span>
                         <span class="text-xs font-semibold">${item.label}</span>
                     </div>
                     <div class="text-right text-xs">
@@ -765,13 +1022,13 @@
                     labels: jftItems.map(i => i.label),
                     datasets: [{
                         label: 'Jumlah Pegawai',
-                        data: jftItems.map(i => i.count),
+                        data: [...jftBaseData],
                         backgroundColor: jftItems.map(i => i.color),
                         borderColor: isBar ? 'transparent' : '#071326',
                         borderWidth: isBar ? 0 : 2,
                         borderRadius: isBar ? 8 : 0,
                         maxBarThickness: 28,
-                        hoverOffset: 8
+                        hoverOffset: 10
                     }]
                 },
                 options: {
@@ -782,13 +1039,17 @@
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                label: ctx => ` ${ctx.raw} Pegawai (${((ctx.raw / jftTotal) * 100).toFixed(1)}%)`
+                                label: ctx => {
+                                    const realVal = jftBaseData[ctx.dataIndex];
+                                    return ` ${realVal} Pegawai (${((realVal / jftTotal) * 100).toFixed(1)}%)`;
+                                }
                             }
                         }
                     },
                     scales: isBar ? {
                         x: {
                             beginAtZero: true,
+                            suggestedMax: 44,
                             grid: { color: getCssVar('--chart-grid') },
                             ticks: { color: getCssVar('--chart-tick'), precision: 0 }
                         },
@@ -808,7 +1069,7 @@
             buildJftChart(type);
         }
 
-        // E. Tren Jumlah Pegawai
+        const trendBaseData = [54, 52, 61, 62, 75];
         let trendChart;
         function buildTrendChart(type = 'line') {
             if (trendChart) trendChart.destroy();
@@ -823,7 +1084,7 @@
                     labels: ['2022', '2023', '2024', '2025', '2026'],
                     datasets: [{
                         label: 'Total Pegawai',
-                        data: [54, 52, 61, 62, 75],
+                        data: [...trendBaseData],
                         borderColor: '#2dd4bf',
                         backgroundColor: type === 'line' ? trenGrad : 'rgba(45, 212, 191, 0.65)',
                         fill: true,
@@ -831,18 +1092,27 @@
                         borderWidth: type === 'line' ? 3 : 1,
                         borderRadius: type === 'bar' ? 10 : 0,
                         pointBackgroundColor: '#f5b942',
-                        pointRadius: 5,
-                        pointHoverRadius: 8
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5,
+                        pointRadius: [5, 5, 5, 5, 6],
+                        pointHoverRadius: 9
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` Total Pegawai: ${trendBaseData[ctx.dataIndex]} ASN`
+                            }
+                        }
+                    },
                     scales: {
                         y: {
                             beginAtZero: type === 'bar',
-                            suggestedMin: type === 'line' ? 48 : 0,
-                            suggestedMax: 74,
+                            suggestedMin: type === 'line' ? 46 : 0,
+                            suggestedMax: 82,
                             grid: { color: getCssVar('--chart-grid') },
                             ticks: { color: getCssVar('--chart-tick') }
                         },
@@ -858,6 +1128,62 @@
             document.getElementById('trendBarBtn').classList.toggle('active', type === 'bar');
             buildTrendChart(type);
         }
+
+        let isHoveringChart = false;
+        document.querySelectorAll('canvas:not(#bg-canvas)').forEach(c => {
+            c.addEventListener('mouseenter', () => { isHoveringChart = true; });
+            c.addEventListener('mouseleave', () => { isHoveringChart = false; });
+        });
+
+        let animTime = 0;
+        function animateAllCharts() {
+            if (!isHoveringChart && !document.getElementById('mainDashboardView').classList.contains('hidden')) {
+                animTime += 0.045;
+
+                genderChart.options.rotation = Math.sin(animTime * 0.5) * 18;
+                genderChart.options.cutout = `${71 + Math.sin(animTime * 1.1) * 2.2}%`;
+                genderChart.update('none');
+
+                ringCharts.forEach((rc, i) => {
+                    rc.options.rotation = (animTime * 22 + i * 45) % 360;
+                    rc.update('none');
+                });
+
+                pendidikanChart.data.datasets[0].data = eduBaseData.map((val, idx) => {
+                    if (val === 0) return 0;
+                    return val + Math.sin(animTime * 1.2 + idx * 0.7) * Math.min(1.6, val * 0.06);
+                });
+                pendidikanChart.update('none');
+
+                if (jftChart) {
+                    if (jftChart.config.type === 'bar') {
+                        jftChart.data.datasets[0].data = jftBaseData.map((val, idx) => {
+                            if (val === 0) return 0;
+                            return val + Math.sin(animTime * 1.4 + idx * 0.6) * Math.min(1.2, val * 0.05);
+                        });
+                    } else {
+                        jftChart.options.rotation = Math.sin(animTime * 0.6) * 20;
+                        jftChart.options.cutout = `${61 + Math.sin(animTime * 1.2) * 2.5}%`;
+                    }
+                    jftChart.update('none');
+                }
+
+                if (trendChart) {
+                    if (trendChart.config.type === 'line') {
+                        trendChart.data.datasets[0].pointRadius = trendBaseData.map((_, idx) =>
+                            5 + Math.sin(animTime * 2 + idx * 0.9) * 2.2
+                        );
+                    } else {
+                        trendChart.data.datasets[0].data = trendBaseData.map((val, idx) =>
+                            val + Math.sin(animTime * 1.3 + idx * 0.7) * 1.5
+                        );
+                    }
+                    trendChart.update('none');
+                }
+            }
+            requestAnimationFrame(animateAllCharts);
+        }
+        setTimeout(() => requestAnimationFrame(animateAllCharts), 1200);
 
         function updateChartTheme() {
             const grid = getCssVar('--chart-grid');
@@ -876,6 +1202,37 @@
                 jftChart.update();
             }
         }
+
+        // ==========================================
+        // 6. ANIMASI MENGETIK QUOTES (TYPEWRITER)
+        // ==========================================
+        const quoteText = '"Bukan sekadar grafik dan deretan angka, data statistik dapat dijadikan rujukan fondasi bagi setiap kebijakan yang membawa perubahan."';
+        const quoteEl = document.getElementById('typing-quote');
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeQuote() {
+            if (!isDeleting) {
+                quoteEl.textContent = quoteText.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === quoteText.length) {
+                    isDeleting = true;
+                    setTimeout(typeQuote, 4000);
+                    return;
+                }
+                setTimeout(typeQuote, 45);
+            } else {
+                quoteEl.textContent = quoteText.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    setTimeout(typeQuote, 600);
+                    return;
+                }
+                setTimeout(typeQuote, 22);
+            }
+        }
+        typeQuote();
     </script>
 </body>
 </html>

@@ -6,18 +6,32 @@
     <title>Struktur Organisasi Bapas Mataram</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* CSS UNTUK BACKGROUND FOTO */
         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            /* Ganti 'backgroundstruktural.png' dengan nama file foto Anda */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('backgroundstruktural.png'); 
+            background-image: linear-gradient(rgba(7, 19, 38, 0.72), rgba(5, 13, 27, 0.85)), url('backgroundstruktural.png'); 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
+            overflow-x: hidden;
+        }
+
+        /* Canvas partikel latar belakang */
+        #bg-particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
         }
 
         .content-wrapper {
@@ -25,71 +39,267 @@
             z-index: 10;
         }
 
+        /* Judul Shimmer Bergerak */
+        .shimmer-title {
+            background: linear-gradient(90deg, #ffffff 0%, #fde68a 30%, #f5b942 50%, #38bdf8 75%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerFlow 5s linear infinite;
+        }
+        @keyframes shimmerFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 250% center; }
+        }
+
+        /* Animasi Muncul Berurutan (Stagger Entrance) */
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .profile-card {
-            background-color: rgba(38, 38, 38, 0.85);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 28, 48, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-radius: 1.5rem;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             height: 100%;
+            position: relative;
+            overflow: visible;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+            opacity: 0;
+            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Sorotan Cahaya Mengikuti Kursor (Spotlight) */
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 185, 66, 0.22), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .profile-card:hover::before {
+            opacity: 1;
         }
 
         .profile-card:hover {
-            transform: translateY(-10px);
-            background-color: rgba(50, 50, 50, 0.95);
-            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(20, 38, 66, 0.88);
+            border-color: rgba(245, 185, 66, 0.65);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(245, 185, 66, 0.2);
+            z-index: 20;
+        }
+
+        /* === ANIMASI BERGERAK PADA SEMUA FOTO PEJABAT === */
+        @keyframes avatarFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-9px) scale(1.03);
+            }
+        }
+
+        @keyframes ringPulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 8px rgba(245, 185, 66, 0.35), 0 0 18px rgba(56, 189, 248, 0.2);
+                opacity: 0.85;
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(245, 185, 66, 0.75), 0 0 30px rgba(56, 189, 248, 0.45);
+                opacity: 1;
+            }
+        }
+
+        @keyframes photoBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-top: -64px;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: avatarFloat 4s ease-in-out infinite, ringPulseGlow 3.2s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #f5b942, #38bdf8, #2dd4bf, #f5b942);
+            animation: spinRing 5s linear infinite;
+            z-index: 1;
         }
 
         .profile-image {
-            width: 120px;
-            height: 120px;
+            position: relative;
+            z-index: 2;
+            width: 116px;
+            height: 116px;
             border-radius: 50%;
             object-fit: cover;
-            border: 6px solid rgba(243, 244, 246, 0.8);
-            margin-top: -60px;
+            border: 4px solid #0f1c30;
             background-color: #d1d5db;
+            animation: photoBreath 6s ease-in-out infinite;
+            transition: transform 0.35s ease;
         }
 
+        .profile-card:hover .avatar-wrapper {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.09);
+            box-shadow: 0 0 28px rgba(245, 185, 66, 0.85);
+        }
+
+        .profile-card:hover .profile-image {
+            animation-play-state: paused;
+            transform: scale(1.08);
+        }
+
+        /* Badge Jabatan Shimmer */
+        .jabatan-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(245, 185, 66, 0.15), rgba(56, 189, 248, 0.15));
+            border: 1px solid rgba(245, 185, 66, 0.35);
+            color: #fde68a;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+        }
+
+        /* Tombol Kembali Interaktif */
         .btn-kembali {
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 185, 66, 0.45);
             color: white;
-            padding: 12px 30px;
+            padding: 13px 34px;
             border-radius: 50px;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 2px;
             display: inline-flex;
             align-items: center;
             gap: 10px;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-kembali:hover {
-            background-color: white;
-            color: #1a1a1a;
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(90deg, #f5b942, #fde68a);
+            color: #071326;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(245, 185, 66, 0.35);
         }
+
+        /* Modal Pop-up Detail */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 8, 18, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-backdrop.show {
+            display: flex;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .modal-box {
+            background: rgba(15, 28, 48, 0.95);
+            border: 1px solid rgba(245, 185, 66, 0.4);
+            border-radius: 1.75rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
 </head>
 <body class="p-6 md:p-10">
 
+    <!-- Canvas Partikel Emas & Cahaya -->
+    <canvas id="bg-particles"></canvas>
+
     <!-- Container Utama -->
-    <div class="container mx-auto content-wrapper">
-        <h1 class="text-3xl md:text-5xl font-bold text-center mb-24 text-white uppercase tracking-widest drop-shadow-2xl">
-            Struktural Bapas Kelas I Mataram
-        </h1>
+    <div class="container mx-auto content-wrapper max-w-7xl">
+        <div class="text-center mb-24 mt-4">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold uppercase tracking-widest mb-4">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                Pejabat Struktural
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold uppercase tracking-widest drop-shadow-2xl shimmer-title">
+                Struktural Bapas Kelas I Mataram
+            </h1>
+            <p class="text-slate-300 text-xs md:text-sm mt-3 tracking-wide">
+                Arahkan kursor ke kartu atau klik untuk melihat detail profil pejabat
+            </p>
+        </div>
         
-        <div id="profile-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-20">
+        <div id="profile-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-7 gap-y-24">
             <!-- Kartu di-render oleh JS -->
         </div>
 
-        <div class="flex justify-center mt-20 mb-10">
+        <div class="flex justify-center mt-24 mb-10">
             <a href="javascript:history.back()" class="btn-kembali shadow-xl">
                 <i class="fas fa-chevron-left"></i> Kembali
             </a>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Detail Pejabat -->
+    <div id="detailModal" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+        <div class="modal-box max-w-md w-full p-8 text-center relative">
+            <button onclick="closeModal()" class="absolute top-4 right-5 text-slate-400 hover:text-amber-400 text-2xl font-bold transition">&times;</button>
+            <div class="relative w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden flex items-center justify-center">
+                <div class="avatar-ring"></div>
+                <img id="modalImg" src="" alt="" class="w-[104px] h-[104px] rounded-full object-cover relative z-10 border-4 border-slate-900">
+            </div>
+            <h3 id="modalName" class="text-xl font-extrabold text-white mb-2 leading-snug"></h3>
+            <span id="modalJabatan" class="jabatan-badge mb-4"></span>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 text-sm text-slate-300">
+                <p><span class="text-slate-400">NIP :</span> <span id="modalNip" class="font-semibold text-white"></span></p>
+                <p><span class="text-slate-400">Pangkat :</span> <span id="modalPangkat" class="font-semibold text-amber-300"></span></p>
+            </div>
+            <button onclick="closeModal()" class="mt-6 w-full py-2.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-yellow-300 hover:opacity-90 transition">
+                Tutup Detail
+            </button>
         </div>
     </div>
 
@@ -97,40 +307,119 @@
         const teamData = [
             { name: "MADE KERTAYASA.,S.Sos.", img: "I Made Kertayasa.png", nip: "1969123119920310031", jabatan: "Kasubag Tata Usaha", pangkat: "Penata Tk.I (III/d)" },
             { name: "SELAMAT RIADI, S.H.", img: "Selamat.png", nip: "197912312007031000", jabatan: "Kasi BKD", pangkat: "Penata Tk.I (III/d)" },
-            { name: "ROMANA MARIA, S,Pd.", img: "Romana.jpg", nip: "197108091992032001", jabatan: "Kasi BKA", pangkat: "Penata Tk.I (III/d)" },
+            { name: "AJI MASPUTRA,SH.", img: "Ajimas.jpg", nip: "198002122000031001", jabatan: "Kasi BKA", pangkat: "Penata Tk.I (III/d)" },
             { name: "INDRIAWATI,S.H.,M.M.", img: "Indriawati.png", nip: "197307231993032000", jabatan: "Kaur Keuangan", pangkat: "Pembina (IV/a)" },
             { name: "PURWANTO,S.H.", img: "Purwanto.png", nip: "197003251990031000", jabatan: "Ka Subsi Bimker Klien Dewasa", pangkat: "Penata Tk.I (III/d)" },
             { name: "MA`RUF", img: "Maruf.png", nip: "197910012001121001", jabatan: "Ka Subsi Bimker Klien Anak", pangkat: "Penata Muda Tk.I (III/b)" },
             { name: "MASNIAR DAHLIA,S.H.", img: "Liya.png", nip: "198510282005012001", jabatan: "Kaur Umum", pangkat: "Penata Muda Tk.I (III/b)" },
             { name: "PUSPITADINI CAHYANING UTAMI, S.Tr.Pas.", img: "Uut.png", nip: "199708102021012001", jabatan: "Ka Subsi BKD", pangkat: "Penata Muda (III/a)" },
             { name: "MOH. ZAINUL AHZAN.S.PdI.", img: "ahzan.png", nip: "198401292010121001", jabatan: "Ka Subsi BKA", pangkat: "Penata (III/c)" },
-            { name: "LEO PUTRA CAHYA,S.E.", img: "leo.png", nip: "199008142012121001", jabatan: "Kaur Kepegawaian", pangkat: "Penata Muda (III/b)" },
-            { name: "FAOZIAH,S.H.", img: "zee.png", nip: "199109212010122001", jabatan: "Ka Subsi Registrasi Klien Dewasa", pangkat: "Penata (III/c)" },
+            { name: "LALU AKHMAD WIRAGANDA HERWANSYAH, S.H.", img: "Lalu Wira.png", nip: "199812132017121004", jabatan: "Kaur Kepegawaian", pangkat: "Penata Muda (III/a)" },
+            { name: "RITA INAYATI, Amd. Kep.", img: "zee.png", nip: "198612242009122006", jabatan: "Ka Subsi Registrasi Klien Dewasa", pangkat: "Penata (III/c)" },
             { name: "LISA FARADEBI HERNANI, S.Tr.Pas.", img: "lisa.png", nip: "199806082023012001", jabatan: "Ka Subsi Registrasi Klien Anak", pangkat: "Penata Muda (III/a)" }
         ];
 
         const grid = document.getElementById('profile-grid');
 
-        teamData.forEach(person => {
-            grid.innerHTML += `
-                <div class="profile-card flex flex-col items-center p-6 text-center shadow-2xl">
-                    <img src="${person.img}" alt="${person.name}" class="profile-image shadow-lg">
-                    <h2 class="text-white font-bold text-lg mt-4 mb-4 tracking-normal leading-tight h-12 flex items-center justify-center">
-                        ${person.name}
-                    </h2>
-                    <div class="text-gray-300 text-xs italic leading-relaxed relative px-4 pb-4">
-                        <span class="text-2xl font-serif absolute -left-1 -top-2 text-gray-500 opacity-40">"</span>
-                        <p class="mb-1 text-[10px]">NIP : ${person.nip}</p>
-                        <p class="mb-1">
-                            <span>Jabatan : </span>
-                            <span class="font-bold text-white">${person.jabatan}</span>
-                        </p>
-                        <p>Pangkat : ${person.pangkat}.</p>
-                        <span class="text-2xl font-serif absolute -right-1 bottom-0 text-gray-500 opacity-40">"</span>
-                    </div>
+        teamData.forEach((person, index) => {
+            const floatDelay = (index * 0.35).toFixed(2); // jeda bergelombang antar foto
+            const card = document.createElement('div');
+            card.className = 'profile-card flex flex-col items-center p-6 text-center shadow-2xl';
+            card.style.animationDelay = `${index * 0.08}s`;
+            card.innerHTML = `
+                <div class="avatar-wrapper" style="animation-delay: ${floatDelay}s;">
+                    <div class="avatar-ring"></div>
+                    <img src="${person.img}" alt="${person.name}" class="profile-image shadow-lg" style="animation-delay: ${floatDelay}s;">
+                </div>
+                <h2 class="text-white font-bold text-base md:text-lg mt-5 mb-2 tracking-normal leading-tight min-h-[3rem] flex items-center justify-center">
+                    ${person.name}
+                </h2>
+                <span class="jabatan-badge">${person.jabatan}</span>
+                <div class="text-slate-300 text-xs leading-relaxed relative px-3 pt-2 pb-2 mt-auto w-full border-t border-white/10">
+                    <p class="mb-1 text-[10px] text-slate-400 tracking-wide">NIP : <span class="text-slate-200 font-medium">${person.nip}</span></p>
+                    <p class="text-[11px]">Pangkat : <span class="text-amber-300 font-semibold">${person.pangkat}</span></p>
                 </div>
             `;
+
+            // Interaksi 3D Tilt & Spotlight mengikuti kursor
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+
+                card.style.setProperty('--mx', `${x}px`);
+                card.style.setProperty('--my', `${y}px`);
+                card.style.transform = `perspective(900px) translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(900px) translateY(0) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+
+            // Klik untuk membuka Modal Detail
+            card.addEventListener('click', () => openModal(person));
+
+            grid.appendChild(card);
         });
+
+        // Fungsi Modal Detail
+        function openModal(person) {
+            document.getElementById('modalImg').src = person.img;
+            document.getElementById('modalImg').alt = person.name;
+            document.getElementById('modalName').textContent = person.name;
+            document.getElementById('modalJabatan').textContent = person.jabatan;
+            document.getElementById('modalNip').textContent = person.nip;
+            document.getElementById('modalPangkat').textContent = person.pangkat;
+            document.getElementById('detailModal').classList.add('show');
+        }
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('show');
+        }
+
+        // Animasi Partikel Emas & Cahaya di Latar Belakang
+        const canvas = document.getElementById('bg-particles');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        });
+
+        const particles = Array.from({ length: 48 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2.2 + 0.6,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -Math.random() * 0.45 - 0.12,
+            alpha: Math.random() * 0.45 + 0.15,
+            gold: Math.random() > 0.35
+        }));
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                if (p.x < -10) p.x = w + 10;
+                if (p.x > w + 10) p.x = -10;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.gold
+                    ? `rgba(245, 185, 66, ${p.alpha})`
+                    : `rgba(56, 189, 248, ${p.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
     </script>
 </body>
 </html>

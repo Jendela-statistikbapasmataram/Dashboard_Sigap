@@ -174,26 +174,20 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Animasi Quotes Berjalan (Marquee) */
-        .quote-marquee-wrapper {
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        /* Animasi Kursor Berkedip untuk Efek Ketikan */
+        @keyframes blinkCursor {
+            0%, 45% { opacity: 1; }
+            50%, 100% { opacity: 0; }
         }
-        .quote-marquee-track {
-            display: inline-flex;
-            align-items: center;
-            gap: 4rem;
-            animation: marqueeScroll 28s linear infinite;
-        }
-        .quote-marquee-wrapper:hover .quote-marquee-track {
-            animation-play-state: paused;
-        }
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .typing-cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.15em;
+            background-color: #ff4d4d;
+            vertical-align: -0.18em;
+            margin-left: 3px;
+            box-shadow: 0 0 8px rgba(255, 77, 77, 0.8);
+            animation: blinkCursor 0.85s infinite;
         }
     </style>
 </head>
@@ -436,23 +430,22 @@
             </div>
         </section>
 
-        <!-- Quotes Section (Animasi Bergerak / Marquee) -->
-        <section class="glass-card py-5 md:py-6 px-4 relative overflow-hidden fade-in" style="animation-delay: 0.4s;">
-            <div class="flex items-center gap-4">
+        <!-- Quotes Section (Animasi Ketikan / Typing Effect) -->
+        <section class="glass-card py-6 px-5 md:px-7 relative overflow-hidden fade-in" style="animation-delay: 0.4s;">
+            <div class="flex items-start sm:items-center gap-4">
                 <!-- Ikon Statis di Kiri -->
-                <div class="shrink-0 w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-accent z-10 shadow-lg">
+                <div class="shrink-0 w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-accent z-10 shadow-lg mt-0.5 sm:mt-0">
                     <i class="fas fa-quote-left text-sm"></i>
                 </div>
 
-                <!-- Area Teks Berjalan -->
-                <div class="quote-marquee-wrapper w-full">
-                    <div class="quote-marquee-track text-sm md:text-lg font-medium text-slate-100 italic tracking-wide">
-                        <!-- Set 1 -->
-                        <span class="flex items-center gap-4">
-                            "Datang lebih awal, pulang membawa keberkahan, Pastikan dibulan ini tidak ada waktu untuk datang terlambat."
-                            <span class="text-xs font-bold not-italic tracking-widest uppercase text-red-400">— Statistisi Bapas Kelas I Mataram</span>
-                        </span>
-                    </div>
+                <!-- Area Teks Animasi Ketikan -->
+                <div class="w-full min-h-[3.2rem] flex flex-col justify-center">
+                    <p class="text-sm md:text-lg font-medium text-slate-100 italic tracking-wide leading-relaxed">
+                        <span id="typedQuote"></span><span class="typing-cursor"></span>
+                    </p>
+                    <span class="text-[11px] md:text-xs font-bold not-italic tracking-widest uppercase text-red-400 mt-1.5">
+                        — Statistisi Bapas Kelas I Mataram
+                    </span>
                 </div>
             </div>
         </section>
@@ -464,14 +457,12 @@
     </div>
 
     <script>
-        // 1. Data Pegawai Terlambat (Oktober 2026)
+        // 1. Data Pegawai Terlambat (Desember 2026)
         const lateData = [
             { name: 'NAOVAL YUSFI MUTTAQIN', freq: '1 hari', role: 'Pembimbing Kemasyarakatan', date: '10 Desember' },
-           
         ];
 
         // 2. Data Rekapan Keterlambatan Tiap Bulan 2026 (Januari s.d. Desember)
-        // Silakan sesuaikan angka bulan Nov & Des sesuai data real dari spreadsheet Anda
         const monthlyLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
         const monthlyValues = [0, 0, 0, 0, 6, 4, 5, 0, 1, 4, 4, 1];
 
@@ -569,7 +560,7 @@
         });
 
         setTimeout(() => {
-            document.getElementById('disciplineBar').style.width = '94%';
+            document.getElementById('disciplineBar').style.width = '99%';
         }, 250);
 
         // 4. Interactive Main Chart (Mingguan, Bulanan, Proporsi)
@@ -608,7 +599,6 @@
                 options: {
                     maintainAspectRatio: false,
                     interaction: { intersect: false, mode: 'index' },
-                    // Animasi garis & titik bergerak berulang (loop)
                     animations: {
                         tension: {
                             duration: 2000,
@@ -672,7 +662,6 @@
                             pointHoverBorderColor: '#fff',
                             pointHoverBorderWidth: 3,
                             fill: false,
-                            // Animasi gelombang garis & titik terus bergerak
                             animations: {
                                 tension: {
                                     duration: 2200,
@@ -788,7 +777,6 @@
             const title = document.getElementById('chartTitle');
             const subtitle = document.getElementById('chartSubtitle');
 
-            // Reset button classes
             const inactiveClass = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
             btnTrend.className = inactiveClass;
             btnMonthly.className = inactiveClass;
@@ -797,7 +785,7 @@
             if (type === 'trend') {
                 currentChart = createTrendChart();
                 title.innerHTML = 'Tren ASN Terlambat <span class="text-accent">Mingguan</span>';
-                subtitle.textContent = 'Akumulasi jumlah keterlambatan per minggu di bulan Oktober 2026';
+                subtitle.textContent = 'Akumulasi jumlah keterlambatan per minggu di bulan Desember 2026';
                 btnTrend.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-white shadow-lg transition-all';
             } else if (type === 'monthly') {
                 currentChart = createMonthlyLineChart(ctx);
@@ -807,7 +795,7 @@
             } else {
                 currentChart = createDistributionChart();
                 title.innerHTML = 'Proporsi <span class="text-emerald-400">Ketidakhadiran</span> ASN';
-                subtitle.textContent = 'Perbandingan jumlah Cuti, Sakit, dan Terlambat bulan Oktober 2026';
+                subtitle.textContent = 'Perbandingan jumlah Cuti, Sakit, dan Terlambat bulan Desember 2026';
                 btnDist.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-white shadow-lg transition-all';
             }
         }
@@ -818,6 +806,37 @@
         // 5. Load Dedicated Full-Width Monthly Trend Chart
         const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
         createMonthlyLineChart(monthlyCtx);
+
+        // 6. Animasi Ketikan (Typing Effect) pada Kartu Quotes
+        const quoteText = '"Datang lebih awal, pulang membawa keberkahan. Pastikan di bulan ini tidak ada waktu untuk datang terlambat."';
+        const typedQuoteEl = document.getElementById('typedQuote');
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeQuoteLoop() {
+            if (!isDeleting) {
+                typedQuoteEl.textContent = quoteText.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === quoteText.length) {
+                    isDeleting = true;
+                    setTimeout(typeQuoteLoop, 4000); // Jeda baca 4 detik setelah selesai diketik
+                    return;
+                }
+                setTimeout(typeQuoteLoop, 45); // Kecepatan mengetik
+            } else {
+                typedQuoteEl.textContent = quoteText.substring(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    setTimeout(typeQuoteLoop, 700); // Jeda sebentar sebelum mengetik ulang
+                    return;
+                }
+                setTimeout(typeQuoteLoop, 22); // Kecepatan menghapus
+            }
+        }
+        typeQuoteLoop();
     </script>
 </body>
 </html>
