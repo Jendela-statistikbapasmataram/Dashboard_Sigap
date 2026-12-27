@@ -341,7 +341,7 @@
                             <p class="text-xs text-muted-custom mt-1">Arahkan kursor ke batang grafik untuk melihat persentase</p>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-400 text-xs font-bold">
-                            Dominasi S-1 (55%)
+                            Dominasi S-1 (65.3%)
                         </span>
                     </div>
 
@@ -912,7 +912,7 @@
             }
         });
 
-        const eduBaseData = [16, 3, 2, 41, 5, 0];
+        const eduBaseData = [16, 5, 49, 5, 0];
         const eduCtx = document.getElementById('pendidikanChart').getContext('2d');
         const eduGrad = eduCtx.createLinearGradient(0, 0, 0, 280);
         eduGrad.addColorStop(0, '#f5b942');
@@ -921,7 +921,7 @@
         const pendidikanChart = new Chart(eduCtx, {
             type: 'bar',
             data: {
-                labels: ['SMA', 'D-III', 'D-IV', 'S-1', 'S-2', 'S-3'],
+                labels: ['SMA', 'D-III/D-IV', 'S-1', 'S-2', 'S-3'],
                 datasets: [{
                     label: 'Jumlah ASN',
                     data: [...eduBaseData],
@@ -948,7 +948,7 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        suggestedMax: 46,
+                        suggestedMax: 55,
                         grid: { color: getCssVar('--chart-grid') },
                         ticks: { color: getCssVar('--chart-tick'), stepSize: 10 }
                     },
