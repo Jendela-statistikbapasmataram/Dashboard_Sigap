@@ -565,7 +565,7 @@
                     Total Kunjungan
                     <span class="badge badge-blue">Aktif</span>
                 </div>
-                <div class="kpi-value" id="kpi-total">0</div>
+                <div class="kpi-value" id="kpi-total">331</div>
                 <div class="kpi-sub">Akumulasi klien dewasa & anak</div>
             </div>
             <div class="kpi-card dewasa">
@@ -573,7 +573,7 @@
                     Klien Dewasa
                     <span class="badge badge-blue" id="kpi-dewasa-pct">0%</span>
                 </div>
-                <div class="kpi-value" id="kpi-dewasa">0</div>
+                <div class="kpi-value" id="kpi-dewasa">323</div>
                 <div class="kpi-sub" id="kpi-dewasa-detail">PB: 0 • CB: 0</div>
             </div>
             <div class="kpi-card anak">
@@ -581,7 +581,7 @@
                     Klien Anak
                     <span class="badge badge-green" id="kpi-anak-pct">0%</span>
                 </div>
-                <div class="kpi-value" id="kpi-anak">0</div>
+                <div class="kpi-value" id="kpi-anak">8</div>
                 <div class="kpi-sub" id="kpi-anak-detail">PB: 0 • CB: 0</div>
             </div>
             <div class="kpi-card pbcb">
@@ -590,7 +590,7 @@
                     <span class="badge badge-amber">Dominan</span>
                 </div>
                 <div class="kpi-value" id="kpi-top-pos" style="font-size: 1.45rem; padding-top: 6px;">-</div>
-                <div class="kpi-sub" id="kpi-top-kasus">Kasus dominan: Narkotika (89)</div>
+                <div class="kpi-sub" id="kpi-top-kasus">Kasus dominan: Narkotika (143)</div>
             </div>
         </section>
 
@@ -647,7 +647,7 @@
                     <span class="pos-card-name">🏢 Bapas Mataram</span>
                     <span class="badge badge-blue" id="pct-ytd-mataram">0%</span>
                 </div>
-                <div class="pos-card-value" id="ytd-mataram">0</div>
+                <div class="pos-card-value" id="ytd-mataram">1356</div>
                 <div class="pos-card-sub">Total kunjungan wajib lapor tahun 2026</div>
             </div>
 
@@ -656,7 +656,7 @@
                     <span class="pos-card-name">📍 Pos Lombok Tengah</span>
                     <span class="badge badge-purple" id="pct-ytd-loteng">0%</span>
                 </div>
-                <div class="pos-card-value" id="ytd-loteng">0</div>
+                <div class="pos-card-value" id="ytd-loteng">351</div>
                 <div class="pos-card-sub">Total kunjungan wajib lapor tahun 2026</div>
             </div>
 
@@ -665,7 +665,7 @@
                     <span class="pos-card-name">📍 Pos Lombok Timur</span>
                     <span class="badge badge-amber" id="pct-ytd-lotim">0%</span>
                 </div>
-                <div class="pos-card-value" id="ytd-lotim">0</div>
+                <div class="pos-card-value" id="ytd-lotim">379</div>
                 <div class="pos-card-sub">Total kunjungan wajib lapor tahun 2026</div>
             </div>
         </section>
@@ -701,7 +701,7 @@
         <footer class="footer-bar">
             <div class="update-pill">
                 <span class="status-dot"></span>
-                <span>Terakhir diperbarui: <strong id="last-update" style="color: #fff;">01 Oktober 2026</strong></span>
+                <span>Terakhir diperbarui: <strong id="last-update" style="color: #fff;">31 Desember 2026</strong></span>
             </div>
         </footer>
     </main>
@@ -781,38 +781,38 @@
     // PUSAT PENGATURAN DATA (Cukup ubah angka dan nama di bagian ini saja)
     // =========================================================================
     const DATA_CONFIG = {
-        bulan: "September 2026",
-        tanggalUpdate: "01 Oktober 2026",
-        kasusDominan: "Narkotika (89 Klien Dewasa)",
+        bulan: "Desember 2026",
+        tanggalUpdate: "31 Desember 2026",
+        kasusDominan: "Narkotika (143 Klien Dewasa)",
 
-        pbDewasa: 160,
-        cbDewasa: 17,
-        pbAnak: 2,
-        cbAnak: 0,
+        pbDewasa: 296,
+        cbDewasa: 31,
+        pbAnak: 3,
+        cbAnak: 3,
 
         // Data Perbandingan Kunjungan per Pos (pb = Pembebasan Bersyarat, cb = Cuti Bersyarat)
         kunjunganPos: [
-            { pos: "Bapas Mataram", pb: 115, cb: 2 },
-            { pos: "Pos Lombok Tengah", pb: 38, cb: 0 },
-            { pos: "Pos Lombok Timur", pb: 24, cb: 0 }
+            { pos: "Bapas Mataram", pb: 188, cb: 16 },
+            { pos: "Pos Lombok Tengah", pb: 70, cb: 7 },
+            { pos: "Pos Lombok Timur", pb: 38, cb: 8 }
         ],
 
         // Total tahun 2026 pada 3 kartu dihitung OTOMATIS dari jumlah array di bawah ini
         trenBulan: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-        trenMataram: [0, 0, 0, 0, 75, 198, 162, 128, 179, 209, 199, null],
-        trenLoteng:  [0, 0, 0, 0, 42, 40, 46, 40, 35, 30, 41, null],
-        trenLotim:   [0, 0, 0, 0, 40, 40, 60, 59, 40, 37, 55, null],
+        trenMataram: [0, 0, 0, 0, 75, 198, 162, 128, 179, 209, 199, 206],
+        trenLoteng:  [0, 0, 0, 0, 42, 40, 46, 40, 35, 30, 41, 77],
+        trenLotim:   [0, 0, 0, 0, 40, 40, 60, 59, 40, 37, 55, 48],
 
         topASN: [
-            { nama: "Rizki Milenia", jabatan: "PK / APK Dewasa", jumlah: 13 },
-            { nama: "Siti Nurahlin", jabatan: "PK / APK Anak", jumlah: 2 },
-            { nama: "Ika Indayani", jabatan: "PK / APK Anak", jumlah: 2 }
+            { nama: "Indra Rukma Hison", jabatan: "PK / APK Dewasa", jumlah: 27 },
+            { nama: "Tri Kumalasari", jabatan: "PK / APK Anak", jumlah: 19 },
+            { nama: "NI Made Dwi Suryaningsih", jabatan: "PK / APK Anak", jumlah: 14 }
         ],
 
         topWilayah: [
-            { nama: "Kec. Ampenan", kategori: "Klien Dewasa", jumlah: 28 },
-            { nama: "Kec. Sandubaya", kategori: "Klien Anak", jumlah: 2 },
-            { nama: "Kec. Selaparang", kategori: "Klien Dewasa", jumlah: 18 }
+            { nama: "Kec. Cakranegara", kategori: "Klien Dewasa", jumlah: 33 },
+            { nama: "Kec. Selaparang", kategori: "Klien Dewasa", jumlah: 23 },
+            { nama: "Kec. Sandubaya", kategori: "Klien Dewasa", jumlah: 19 }
         ]
     };
     // =========================================================================
